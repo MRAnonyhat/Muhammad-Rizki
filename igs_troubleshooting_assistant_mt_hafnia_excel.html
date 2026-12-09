@@ -1,0 +1,1973 @@
+<!DOCTYPE html>
+<html lang="id" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>APLIKASI TROUBLESHOOTING ASSISTANT BERBASIS ANDROID UNTUK IDENTIFIKASI GANGGUAN PADA INERT GAS SYSTEM DI KAPAL OIL TANKER MT. HAFNIA EXCEL</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            marine: {
+              950: '#060c17',
+              900: '#0b1324',
+              850: '#0f1a30',
+              800: '#14223d',
+              700: '#1e3257',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* Custom scrollbar & mobile app feel */
+    ::-webkit-scrollbar { width: 5px; height: 5px; }
+    ::-webkit-scrollbar-track { background: #0b1324; }
+    ::-webkit-scrollbar-thumb { background: #1e3257; border-radius: 999px; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    body {
+      background-color: #050912;
+      -webkit-tap-highlight-color: transparent;
+    }
+    @keyframes pulse-slow {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.45; }
+    }
+    .animate-pulse-slow { animation: pulse-slow 2.4s cubic-bezier(0.4, 0, 0.6, 1) infinite; }
+  </style>
+</head>
+<body class="text-slate-100 antialiased selection:bg-cyan-500/30 selection:text-cyan-200">
+
+  <!-- App Shell Container (Responsive Mobile-First Android Frame on Desktop, Fullscreen on Mobile) -->
+  <div class="min-h-screen flex justify-center bg-[#040811]">
+    <div id="app-shell" class="w-full max-w-2xl bg-marine-950 min-h-screen flex flex-col relative shadow-2xl border-x border-slate-800/80">
+
+      <!-- Android Simulated Status Bar -->
+      <div class="bg-[#040811] px-4 py-1.5 flex items-center justify-between text-[11px] font-mono text-slate-400 border-b border-slate-800/60 select-none">
+        <div class="flex items-center gap-2">
+          <span id="android-clock" class="font-semibold text-slate-300">09:30</span>
+          <span class="px-1.5 py-0.2 rounded bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 text-[10px] flex items-center gap-1">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span> OFFLINE SQLITE
+          </span>
+        </div>
+        <div class="flex items-center gap-2 text-slate-400">
+          <span class="text-[10px] tracking-wider uppercase text-cyan-400/90 font-semibold">AIRPLANE MODE</span>
+          <!-- Airplane Icon -->
+          <svg class="w-3.5 h-3.5 text-cyan-400" fill="currentColor" viewBox="0 0 24 24"><path d="M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/></svg>
+          <!-- Battery Icon -->
+          <div class="flex items-center gap-0.5">
+            <span class="text-[10px]">94%</span>
+            <svg class="w-4 h-4 text-emerald-400" fill="currentColor" viewBox="0 0 24 24"><path d="M15.67 4H14V2h-4v2H8.33C7.6 4 7 4.6 7 5.33v15.33C7 21.4 7.6 22 8.33 22h7.33c.74 0 1.34-.6 1.34-1.33V5.33C17 4.6 16.4 4 15.67 4z"/></svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- Main Top App Bar -->
+      <header class="sticky top-0 z-30 bg-marine-900/95 backdrop-blur-md border-b border-slate-800 px-4 py-3 shadow-lg">
+        <div class="flex items-center justify-between gap-3">
+          <div class="flex items-center gap-3 min-w-0">
+            <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-cyan-500 to-blue-700 flex items-center justify-center shadow-lg shadow-cyan-500/20 shrink-0 border border-cyan-300/30">
+              <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/>
+              </svg>
+            </div>
+            <div class="min-w-0">
+              <div class="flex items-center gap-2">
+                <h1 class="text-xs sm:text-sm font-extrabold tracking-tight text-white leading-snug line-clamp-2">APLIKASI TROUBLESHOOTING ASSISTANT BERBASIS ANDROID UNTUK IDENTIFIKASI GANGGUAN PADA INERT GAS SYSTEM DI KAPAL OIL TANKER MT. HAFNIA EXCEL</h1>
+                <span class="px-1.5 py-0.5 text-[10px] font-mono font-bold rounded bg-cyan-500/15 text-cyan-300 border border-cyan-500/30 shrink-0">IGS 4.500 Nm³/h</span>
+              </div>
+              <p class="text-[11px] text-slate-400 truncate font-mono">Wärtsilä Moss • Ord. 131429 • Hull S5132</p>
+            </div>
+          </div>
+
+          <!-- Info Skripsi Button -->
+          <button onclick="openThesisModal()" class="p-2.5 rounded-xl bg-slate-800/90 hover:bg-slate-700 text-cyan-400 border border-slate-700 transition active:scale-95 shrink-0 flex items-center gap-1.5" title="Profil Penelitian & Skripsi">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+            </svg>
+            <span class="hidden sm:inline text-xs font-semibold">Info Skripsi</span>
+          </button>
+        </div>
+
+        <!-- Safety Disclaimer Banner -->
+        <div id="safety-banner" class="mt-2.5 rounded-xl bg-amber-500/10 border border-amber-500/30 px-3 py-2 flex items-start gap-2.5">
+          <svg class="w-4 h-4 text-amber-400 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>
+          </svg>
+          <p class="text-[11px] leading-snug text-amber-200/90 flex-1">
+            <strong class="text-amber-300">SAFETY DISCLAIMER:</strong> Alat bantu referensi teknis <strong>offline</strong>. Tidak terhubung ke PLC/sensor kapal dan <strong>tidak menggantikan</strong> Instruction Manual resmi, SMS kapal, maupun kewenangan Perwira Jaga.
+          </p>
+          <button onclick="document.getElementById('safety-banner').classList.add('hidden')" class="text-amber-400/70 hover:text-amber-200 p-0.5 text-xs font-bold" aria-label="Tutup peringatan">✕</button>
+        </div>
+      </header>
+
+      <!-- Main Scrollable Content Area -->
+      <main class="flex-1 pb-24 px-3.5 sm:px-5 pt-4 space-y-4">
+
+        <!-- ========================================================= -->
+        <!-- TAB 1: TROUBLESHOOTING & ALARM FINDER                     -->
+        <!-- ========================================================= -->
+        <section id="tab-troubleshooting" class="space-y-4">
+          <!-- Search & Filter Card -->
+          <div class="bg-marine-900 rounded-2xl p-3.5 border border-slate-800 shadow-md space-y-3">
+            <div class="flex items-center justify-between">
+              <div>
+                <h2 class="text-sm font-bold text-white flex items-center gap-2">
+                  <span class="w-2 h-2 rounded-full bg-cyan-400"></span>
+                  Troubleshooting & Alarm Finder
+                </h2>
+                <p class="text-[11px] text-slate-400">Database Alarm Group & Gejala Bab 6.12 Wärtsilä Moss IGS</p>
+              </div>
+              <span id="alarm-count-badge" class="px-2.5 py-1 rounded-lg bg-slate-800 text-cyan-300 font-mono text-xs font-bold border border-slate-700">0 Item</span>
+            </div>
+
+            <!-- Search Input -->
+            <div class="relative">
+              <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+              </svg>
+              <input
+                type="text"
+                id="search-alarm-input"
+                oninput="renderTroubleshootingList()"
+                placeholder="Cari kode (AAh 204, PAh 182, BS 200, H 14, 6.12.2) atau gejala..."
+                class="w-full bg-marine-950 border border-slate-700/90 focus:border-cyan-500 rounded-xl pl-10 pr-9 py-2.5 text-xs sm:text-sm text-white placeholder-slate-500 focus:outline-none transition"
+              />
+              <button id="clear-search-btn" onclick="clearSearch()" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white text-xs bg-slate-800 px-1.5 py-0.5 rounded">✕</button>
+            </div>
+
+            <!-- Category Horizontal Pills -->
+            <div id="category-pills" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
+              <!-- Generated via JS -->
+            </div>
+          </div>
+
+          <!-- Alarm Cards Container -->
+          <div id="troubleshooting-list" class="space-y-3">
+            <!-- Populated via JS -->
+          </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- TAB 2: PARAMETER & RUNNING DATA                           -->
+        <!-- ========================================================= -->
+        <section id="tab-parameters" class="hidden space-y-4">
+          <!-- Interactive Parameter Checker -->
+          <div class="bg-marine-900 rounded-2xl p-4 border border-slate-800 shadow-md space-y-3">
+            <div class="flex items-center justify-between">
+              <div>
+                <h2 class="text-sm font-bold text-white flex items-center gap-2">
+                  <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                  Cek Status Parameter Aktual
+                </h2>
+                <p class="text-[11px] text-slate-400">Evaluasi cepat pembacaan panel lokal / CCR terhadap Setpoint Commissioning</p>
+              </div>
+              <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-slate-800 text-slate-300 border border-slate-700">Ch. 2 & Comm.</span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+              <div class="sm:col-span-2">
+                <label class="block text-[11px] font-medium text-slate-400 mb-1">Pilih Parameter Instrumen</label>
+                <select id="param-check-select" onchange="updateParamUnit()" class="w-full bg-marine-950 border border-slate-700 rounded-xl px-3 py-2.5 text-xs sm:text-sm text-white focus:border-cyan-500 focus:outline-none">
+                  <option value="o2">Oxygen Content (AI-204 / AAh 204)</option>
+                  <option value="deck_press">Deck Main Pressure (PI-182 / PAh 182)</option>
+                  <option value="blower_load">Blower Motor Current (II-103 / IAI 103)</option>
+                  <option value="fo_press">Fuel Oil Supply Pressure (PI-165 / PAI 185)</option>
+                  <option value="sw_press">Seawater Inlet Pressure (PI-164 / PAI 183)</option>
+                  <option value="dws_press">Deck Water Seal SW Pressure (PI-169 / PAI 189)</option>
+                  <option value="inst_air">Instrument Air Pressure (PI-160 / PAI 184)</option>
+                  <option value="ig_temp">Inert Gas Outlet Temp (TI-179 / TAh 188)</option>
+                  <option value="sw_jacket_temp">SW Cooling Jacket Outlet Temp (TI-178 / TAh 178)</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-[11px] font-medium text-slate-400 mb-1">Nilai Terbaca (<span id="param-unit-label">% O₂</span>)</label>
+                <div class="flex gap-1.5">
+                  <input type="number" step="any" id="param-check-value" placeholder="3.0" class="w-full bg-marine-950 border border-slate-700 rounded-xl px-3 py-2.5 text-xs sm:text-sm font-mono text-white focus:border-cyan-500 focus:outline-none" />
+                  <button onclick="evaluateParameter()" class="px-3.5 py-2.5 rounded-xl bg-cyan-600 hover:bg-cyan-500 text-white font-semibold text-xs shrink-0 transition active:scale-95">Cek</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Evaluation Output Box -->
+            <div id="param-eval-result" class="hidden rounded-xl p-3 border text-xs space-y-1.5"></div>
+          </div>
+
+          <!-- Safe Oxygen Levels Reference (Chapter 1.5, Page 1-5) -->
+          <div class="bg-marine-900 rounded-2xl p-4 border border-slate-800 space-y-3">
+            <div class="flex items-center justify-between">
+              <h3 class="text-xs sm:text-sm font-bold text-white uppercase tracking-wide">Batas Aman Kadar Oksigen (Ch. 1.5, Hal. 1-5)</h3>
+              <span class="text-[10px] font-mono text-cyan-400">SOLAS / IMO</span>
+            </div>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+              <div class="rounded-xl bg-emerald-500/10 border border-emerald-500/30 p-2.5">
+                <div class="text-base font-mono font-extrabold text-emerald-400">&lt; 3.0%</div>
+                <div class="text-[11px] font-bold text-emerald-200">BEST (OPTIMAL)</div>
+                <p class="text-[10px] text-slate-400 mt-0.5">Target operasional normal (Setpoint 3.0%)</p>
+              </div>
+              <div class="rounded-xl bg-cyan-500/10 border border-cyan-500/30 p-2.5">
+                <div class="text-base font-mono font-extrabold text-cyan-400">5.0%</div>
+                <div class="text-[11px] font-bold text-cyan-200">SATISFACTORY</div>
+                <p class="text-[10px] text-slate-400 mt-0.5">Batas alarm High (AAh 204 Group D)</p>
+              </div>
+              <div class="rounded-xl bg-amber-500/10 border border-amber-500/30 p-2.5">
+                <div class="text-base font-mono font-extrabold text-amber-400">8.0%</div>
+                <div class="text-[11px] font-bold text-amber-200">MAX ALLOWED</div>
+                <p class="text-[10px] text-slate-400 mt-0.5">Batas maks tangki (AAhh 204 trip di 7%)</p>
+              </div>
+              <div class="rounded-xl bg-rose-500/10 border border-rose-500/30 p-2.5">
+                <div class="text-base font-mono font-extrabold text-rose-400">≥ 11.0%</div>
+                <div class="text-[11px] font-bold text-rose-200">MIN COMBUSTION</div>
+                <p class="text-[10px] text-slate-400 mt-0.5">Zona bahaya ledakan hidrokarbon</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Commissioning Report Running Data Table -->
+          <div class="bg-marine-900 rounded-2xl p-4 border border-slate-800 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h3 class="text-xs sm:text-sm font-bold text-white">Commissioning Report — Running Data</h3>
+                <p class="text-[11px] text-slate-400">Data Uji Beban Aktual Blower 1 & Blower 2 (MT. Hafnia Excel)</p>
+              </div>
+              <div class="flex rounded-xl bg-marine-950 p-1 border border-slate-800">
+                <button id="btn-blower-1" onclick="switchBlowerData(1)" class="px-3 py-1 rounded-lg text-xs font-semibold bg-cyan-600 text-white transition">Blower 1</button>
+                <button id="btn-blower-2" onclick="switchBlowerData(2)" class="px-3 py-1 rounded-lg text-xs font-semibold text-slate-400 hover:text-white transition">Blower 2</button>
+              </div>
+            </div>
+
+            <div class="overflow-x-auto rounded-xl border border-slate-800">
+              <table class="w-full text-left border-collapse text-xs">
+                <thead>
+                  <tr class="bg-marine-950 text-slate-300 border-b border-slate-800 font-mono text-[11px]">
+                    <th class="py-2.5 px-3">Parameter & Tag</th>
+                    <th class="py-2.5 px-2.5 text-center text-cyan-400">100%</th>
+                    <th class="py-2.5 px-2.5 text-center">75%</th>
+                    <th class="py-2.5 px-2.5 text-center">50%</th>
+                    <th class="py-2.5 px-2.5 text-center">25%</th>
+                  </tr>
+                </thead>
+                <tbody id="running-data-tbody" class="divide-y divide-slate-800/80 font-mono text-[11px]">
+                  <!-- Populated via JS -->
+                </tbody>
+              </table>
+            </div>
+            <div class="rounded-xl bg-slate-800/50 p-2.5 text-[11px] text-slate-300 flex flex-wrap gap-x-4 gap-y-1">
+              <span>• <strong>Blower Closed Valve:</strong> B1 = 44 A | B2 = 45 A</span>
+              <span>• <strong>Overload Relay:</strong> 130 A</span>
+              <span>• <strong>Max Inst. Air (Item 262):</strong> 7.0 Bar</span>
+            </div>
+          </div>
+
+          <!-- Technical Data Summary (Chapter 2, Page 2-1 to 2-2) -->
+          <div class="bg-marine-900 rounded-2xl p-4 border border-slate-800 space-y-2.5">
+            <h3 class="text-xs sm:text-sm font-bold text-white">Spesifikasi Teknis Sistem (Chapter 2, Hal. 2-1 s/d 2-2)</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+              <div class="p-2.5 rounded-xl bg-marine-950 border border-slate-800/90 flex justify-between">
+                <span class="text-slate-400">Kapasitas Nominal</span>
+                <span class="font-mono font-bold text-cyan-300">4.500 Nm³/h</span>
+              </div>
+              <div class="p-2.5 rounded-xl bg-marine-950 border border-slate-800/90 flex justify-between">
+                <span class="text-slate-400">Komposisi Gas (CO₂ / O₂)</span>
+                <span class="font-mono font-bold text-slate-200">~14% CO₂ / 1–4% O₂</span>
+              </div>
+              <div class="p-2.5 rounded-xl bg-marine-950 border border-slate-800/90 flex justify-between">
+                <span class="text-slate-400">Konsumsi MGO (100%)</span>
+                <span class="font-mono font-bold text-slate-200">~355 kg/h (ISO 8217 DMA)</span>
+              </div>
+              <div class="p-2.5 rounded-xl bg-marine-950 border border-slate-800/90 flex justify-between">
+                <span class="text-slate-400">Tekanan MGO Supply</span>
+                <span class="font-mono font-bold text-slate-200">25 – 28 Bar (15–20 cSt)</span>
+              </div>
+              <div class="p-2.5 rounded-xl bg-marine-950 border border-slate-800/90 flex justify-between">
+                <span class="text-slate-400">Konsumsi Seawater</span>
+                <span class="font-mono font-bold text-slate-200">~235 m³/h (1.8–4.0 Bar)</span>
+              </div>
+              <div class="p-2.5 rounded-xl bg-marine-950 border border-slate-800/90 flex justify-between">
+                <span class="text-slate-400">Deck Water Seal SW</span>
+                <span class="font-mono font-bold text-slate-200">4.0 m³/h (Min 2.0 Bar)</span>
+              </div>
+              <div class="p-2.5 rounded-xl bg-marine-950 border border-slate-800/90 flex justify-between">
+                <span class="text-slate-400">Motor Blower (2x)</span>
+                <span class="font-mono font-bold text-slate-200">75 kW / 440V / 60Hz</span>
+              </div>
+              <div class="p-2.5 rounded-xl bg-marine-950 border border-slate-800/90 flex justify-between">
+                <span class="text-slate-400">Pompa Bahan Bakar (2x)</span>
+                <span class="font-mono font-bold text-slate-200">4.0 kW / 440V / 60Hz</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- TAB 3: SOP & MAINTENANCE                                  -->
+        <!-- ========================================================= -->
+        <section id="tab-sop" class="hidden space-y-4">
+          <!-- Sub-navigation pills for SOP vs Maintenance -->
+          <div class="grid grid-cols-2 gap-2 bg-marine-900 p-1.5 rounded-2xl border border-slate-800">
+            <button id="subtab-sop-btn" onclick="switchSopView('sop')" class="py-2 px-3 rounded-xl text-xs font-bold bg-cyan-600 text-white shadow transition">
+              Prosedur Operasi (Ch. 5 & 7)
+            </button>
+            <button id="subtab-maint-btn" onclick="switchSopView('maint')" class="py-2 px-3 rounded-xl text-xs font-bold text-slate-400 hover:text-white transition">
+              Jadwal Perawatan IMO (Ch. 6.11)
+            </button>
+          </div>
+
+          <!-- SOP Container -->
+          <div id="sop-content-view" class="space-y-3">
+            <!-- Populated via JS -->
+          </div>
+
+          <!-- Maintenance Schedule Container -->
+          <div id="maint-content-view" class="hidden space-y-3">
+            <!-- Populated via JS -->
+          </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- TAB 4: LOG PEMERIKSAAN LOKAL (OFFLINE STORAGE)            -->
+        <!-- ========================================================= -->
+        <section id="tab-logs" class="hidden space-y-4">
+          <!-- Header & Export Actions -->
+          <div class="bg-marine-900 rounded-2xl p-4 border border-slate-800 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h2 class="text-sm font-bold text-white flex items-center gap-2">
+                  <span class="w-2 h-2 rounded-full bg-amber-400"></span>
+                  Log Pemeriksaan & Gangguan IGS
+                </h2>
+                <p class="text-[11px] text-slate-400">Penyimpanan lokal terenkapsulasi di perangkat (Offline SQLite/LocalStorage)</p>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <button onclick="exportLogsCSV()" class="px-2.5 py-1.5 rounded-xl bg-emerald-600/20 hover:bg-emerald-600/30 text-emerald-300 border border-emerald-500/40 text-xs font-semibold flex items-center gap-1 transition">
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+                  CSV
+                </button>
+                <button onclick="exportLogsJSON()" class="px-2.5 py-1.5 rounded-xl bg-cyan-600/20 hover:bg-cyan-600/30 text-cyan-300 border border-cyan-500/40 text-xs font-semibold flex items-center gap-1 transition">
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+                  JSON
+                </button>
+              </div>
+            </div>
+
+            <!-- Form Input Log -->
+            <form id="log-entry-form" onsubmit="saveNewLog(event)" class="space-y-3 pt-2 border-t border-slate-800">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <div>
+                  <label class="block text-[11px] font-medium text-slate-400 mb-1">Tanggal & Waktu (Ship's Time)</label>
+                  <input type="datetime-local" id="log-datetime" required class="w-full bg-marine-950 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white focus:border-cyan-500 focus:outline-none" />
+                </div>
+                <div>
+                  <label class="block text-[11px] font-medium text-slate-400 mb-1">Kegiatan Operasi Kapal</label>
+                  <select id="log-operation" class="w-full bg-marine-950 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white focus:border-cyan-500 focus:outline-none">
+                    <option value="Discharging">Discharging (Bongkar Muatan)</option>
+                    <option value="Inerting">Inerting Cargo Tanks</option>
+                    <option value="Topping Up">Topping Up Pressure</option>
+                    <option value="Loading">Loading (Pemuatan)</option>
+                    <option value="Gas Freeing">Gas Freeing / Purging</option>
+                    <option value="Tank Cleaning">Tank Cleaning / COW</option>
+                    <option value="Maintenance / Test">Maintenance / Routine Test</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <div>
+                  <label class="block text-[11px] font-medium text-slate-400 mb-1">Kode Alarm / Gejala Gangguan</label>
+                  <input type="text" id="log-alarm-code" required placeholder="Contoh: AAh 204 - O2 High (>5%)" class="w-full bg-marine-950 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white placeholder-slate-500 focus:border-cyan-500 focus:outline-none" />
+                </div>
+                <div>
+                  <label class="block text-[11px] font-medium text-slate-400 mb-1">Nilai Parameter Terbaca</label>
+                  <input type="text" id="log-reading" required placeholder="Contoh: O2 = 5.4%, FO = 25.1 Bar" class="w-full bg-marine-950 border border-slate-700 rounded-xl px-3 py-2 text-xs font-mono text-white placeholder-slate-500 focus:border-cyan-500 focus:outline-none" />
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-[11px] font-medium text-slate-400 mb-1">Tindakan Pemeriksaan & Perbaikan</label>
+                <textarea id="log-action" rows="2" required placeholder="Catat langkah inspeksi sesuai Instruction Manual..." class="w-full bg-marine-950 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white placeholder-slate-500 focus:border-cyan-500 focus:outline-none"></textarea>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <div>
+                  <label class="block text-[11px] font-medium text-slate-400 mb-1">Status Penanganan</label>
+                  <select id="log-status" class="w-full bg-marine-950 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white focus:border-cyan-500 focus:outline-none">
+                    <option value="Selesai">Selesai (Normal Kembali)</option>
+                    <option value="Pemantauan">Dalam Pemantauan (Monitoring)</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-[11px] font-medium text-slate-400 mb-1">Nama Pemeriksa / Jabatan</label>
+                  <input type="text" id="log-inspector" value="Muhammad Rizki - Deck Cadet / OOW" required class="w-full bg-marine-950 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white focus:border-cyan-500 focus:outline-none" />
+                </div>
+              </div>
+
+              <button type="submit" class="w-full py-2.5 rounded-xl bg-gradient-to-r from-cyan-600 to-blue-600 hover:from-cyan-500 hover:to-blue-500 text-white font-bold text-xs sm:text-sm shadow-lg shadow-cyan-600/20 transition active:scale-[0.99]">
+                + Simpan Catatan ke Database Lokal
+              </button>
+            </form>
+          </div>
+
+          <!-- Filter & History List -->
+          <div class="space-y-2.5">
+            <div class="flex items-center justify-between px-1">
+              <h3 class="text-xs font-bold uppercase tracking-wider text-slate-400">Riwayat Log Tersimpan (<span id="log-total-count">0</span>)</h3>
+              <select id="log-filter-status" onchange="renderLogs()" class="bg-marine-900 border border-slate-700 rounded-lg px-2.5 py-1 text-xs text-slate-300 focus:outline-none">
+                <option value="ALL">Semua Status</option>
+                <option value="Selesai">Selesai</option>
+                <option value="Pemantauan">Pemantauan</option>
+              </select>
+            </div>
+            <div id="logs-list-container" class="space-y-2.5">
+              <!-- Populated via JS -->
+            </div>
+          </div>
+        </section>
+
+      </main>
+
+      <!-- Android Material Bottom Navigation Bar -->
+      <nav class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-2xl z-40 bg-marine-900/95 backdrop-blur-md border-t border-slate-800 px-2 py-1.5 shadow-2xl">
+        <div class="grid grid-cols-4 gap-1">
+          <button onclick="switchTab('troubleshooting')" id="nav-troubleshooting" class="nav-btn flex flex-col items-center justify-center py-1.5 px-1 rounded-xl text-cyan-400 bg-cyan-500/10 transition">
+            <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>
+            </svg>
+            <span class="text-[10px] font-bold">Alarm</span>
+          </button>
+
+          <button onclick="switchTab('parameters')" id="nav-parameters" class="nav-btn flex flex-col items-center justify-center py-1.5 px-1 rounded-xl text-slate-400 hover:text-slate-200 transition">
+            <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/>
+            </svg>
+            <span class="text-[10px] font-semibold">Parameter</span>
+          </button>
+
+          <button onclick="switchTab('sop')" id="nav-sop" class="nav-btn flex flex-col items-center justify-center py-1.5 px-1 rounded-xl text-slate-400 hover:text-slate-200 transition">
+            <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/>
+            </svg>
+            <span class="text-[10px] font-semibold">SOP & Maint</span>
+          </button>
+
+          <button onclick="switchTab('logs')" id="nav-logs" class="nav-btn flex flex-col items-center justify-center py-1.5 px-1 rounded-xl text-slate-400 hover:text-slate-200 transition relative">
+            <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/>
+            </svg>
+            <span class="text-[10px] font-semibold">Log Lokal</span>
+            <span id="nav-log-badge" class="absolute top-1 right-3 sm:right-6 w-4 h-4 rounded-full bg-amber-500 text-marine-950 font-mono font-bold text-[9px] flex items-center justify-center">0</span>
+          </button>
+        </div>
+      </nav>
+
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- MODAL: DETAIL ALARM & TROUBLESHOOTING                     -->
+  <!-- ========================================================= -->
+  <div id="alarm-detail-modal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="bg-marine-900 w-full max-w-xl rounded-t-3xl sm:rounded-3xl border border-slate-700 max-h-[90vh] flex flex-col shadow-2xl overflow-hidden">
+      <div class="px-5 py-4 border-b border-slate-800 flex items-start justify-between gap-3 bg-marine-950">
+        <div id="modal-alarm-header"></div>
+        <button onclick="closeAlarmModal()" class="p-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-bold shrink-0">✕</button>
+      </div>
+      <div id="modal-alarm-body" class="p-5 overflow-y-auto space-y-4 text-xs sm:text-sm">
+        <!-- Populated dynamically -->
+      </div>
+      <div class="p-4 border-t border-slate-800 bg-marine-950 flex gap-2">
+        <button id="modal-log-btn" class="flex-1 py-3 rounded-xl bg-cyan-600 hover:bg-cyan-500 text-white font-bold text-xs sm:text-sm flex items-center justify-center gap-2 transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
+          Catat ke Log Pemeriksaan
+        </button>
+        <button onclick="closeAlarmModal()" class="px-4 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 font-semibold text-xs sm:text-sm">Tutup</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- MODAL: INFO SKRIPSI & PROFIL PENELITI                     -->
+  <!-- ========================================================= -->
+  <div id="thesis-modal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-marine-900 w-full max-w-lg rounded-3xl border border-slate-700 max-h-[90vh] flex flex-col shadow-2xl overflow-hidden">
+      <div class="px-5 py-4 border-b border-slate-800 flex items-center justify-between bg-marine-950">
+        <div class="flex items-center gap-2.5">
+          <span class="px-2 py-0.5 rounded bg-cyan-500/20 text-cyan-300 font-mono text-[11px] font-bold border border-cyan-500/30">STIP JAKARTA</span>
+          <h3 class="font-bold text-white text-sm">Informasi Penelitian Skripsi</h3>
+        </div>
+        <button onclick="closeThesisModal()" class="p-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-bold">✕</button>
+      </div>
+      <div class="p-5 overflow-y-auto space-y-4 text-xs leading-relaxed text-slate-300">
+        <div class="p-3.5 rounded-2xl bg-gradient-to-br from-cyan-950/60 to-marine-950 border border-cyan-500/30">
+          <div class="text-[10px] font-mono uppercase tracking-wider text-cyan-400 font-bold mb-1">Judul Skripsi</div>
+          <p class="font-bold text-white text-xs sm:text-sm leading-snug">
+            "APLIKASI TROUBLESHOOTING ASSISTANT BERBASIS ANDROID UNTUK IDENTIFIKASI GANGGUAN PADA INERT GAS SYSTEM DI KAPAL OIL TANKER MT. HAFNIA EXCEL"
+          </p>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2.5">
+          <div class="p-3 rounded-xl bg-marine-950 border border-slate-800">
+            <div class="text-[10px] text-slate-400">Peneliti / Taruna</div>
+            <div class="font-bold text-white mt-0.5">Muhammad Rizki</div>
+            <div class="font-mono text-[11px] text-cyan-400">NRP: 365221420</div>
+          </div>
+          <div class="p-3 rounded-xl bg-marine-950 border border-slate-800">
+            <div class="text-[10px] text-slate-400">Program Studi / Kelas</div>
+            <div class="font-bold text-white mt-0.5">Nautika (7-Delta) • Sem. 7</div>
+            <div class="text-[11px] text-slate-400">STIP Jakarta</div>
+          </div>
+        </div>
+
+        <div class="p-3 rounded-xl bg-marine-950 border border-slate-800 space-y-1.5">
+          <div class="text-[10px] text-slate-400 uppercase font-semibold">Dosen Pembimbing</div>
+          <div class="text-slate-200">1. <strong>Capt. Fahmi Umasangadji, S.SiT., M.Si</strong> <span class="text-slate-400 text-[11px]">(Pembimbing Utama)</span></div>
+          <div class="text-slate-200">2. <strong>Yusuf Pria Utama, S.Tr.Pel., M.Tr.T</strong> <span class="text-slate-400 text-[11px]">(Pembimbing Pendamping)</span></div>
+        </div>
+
+        <div class="p-3 rounded-xl bg-marine-950 border border-slate-800 space-y-1">
+          <div class="text-[10px] text-slate-400 uppercase font-semibold">Referensi Teknis Utama</div>
+          <ul class="list-disc list-inside text-[11px] text-slate-300 space-y-0.5">
+            <li>Instruction Manual Moss Inert Gas System — Wärtsilä Oil & Gas Systems AS (Order No. 131429 / Serial No. 6739 / Hull No. S5132)</li>
+            <li>Commissioning Report & Running Data MT. Hafnia Excel (Capacity 4.500 Nm³/h)</li>
+            <li>SOLAS Chapter II-2 Reg. 4.5.5 & IMO FSS Code Ch. 15</li>
+          </ul>
+        </div>
+      </div>
+      <div class="p-4 border-t border-slate-800 bg-marine-950">
+        <button onclick="closeThesisModal()" class="w-full py-2.5 rounded-xl bg-cyan-600 hover:bg-cyan-500 text-white font-bold text-xs">Tutup Informasi</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast-notification" class="fixed top-20 left-1/2 -translate-x-1/2 z-50 hidden bg-emerald-600 text-white px-4 py-2.5 rounded-2xl shadow-2xl border border-emerald-400/50 text-xs font-semibold flex items-center gap-2">
+    <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+    <span id="toast-message">Berhasil disimpan!</span>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. DATABASE TROUBLESHOOTING & ALARM (AKURAT SESUAI MANUAL WÄRTSILÄ MOSS)
+    // =========================================================================
+    const TROUBLESHOOTING_DATA = [
+      // --- OXYGEN ANALYZER ---
+      {
+        id: "AAh-204",
+        code: "AAh 204 / AAhh 204 / AAl 204",
+        title: "Oxygen Content High / High-High / Low Alarm",
+        category: "Oxygen",
+        severity: "CRITICAL",
+        setpoint: "High: 5.0% O₂ (Group D) | High-High: 7.0% O₂ (Group C - Auto Vent/Stop Deck Supply) | Low: 1.0% O₂ (Group C-1)",
+        alarmGroup: "Group D (5%) / Group C (7%) / Group C-1 (1%)",
+        components: [
+          "O2 Analyzer Panel (Item 232, Part No. N9374-015)",
+          "O2 Sensor Cell & Sample Conditioning Filter/Cooler",
+          "Pneumatic Control Valve V6 (Inert Gas to Deck, Item 6)",
+          "Pneumatic Vent Valve V23 (Vent to Atmosphere, Item 23)",
+          "Fuel Oil / Air Ratio Controller HIC-204 (Setpoint 3.0% O₂)"
+        ],
+        causes: [
+          "Rasio udara pembakaran (Combustion Air) terlalu berlebih atau tekanan Fuel Oil menurun.",
+          "Kebocoran udara masuk pada pipa sampling gas menuju O2 Analyzer Panel (Item 232).",
+          "Sensor O2 kotor, jenuh, atau belum dikalibrasi dengan gas N₂ (Zero) dan udara instrumen (Span 20.9%).",
+          "Beban blower tidak seimbang dengan suplai bahan bakar burner."
+        ],
+        steps: [
+          "Verifikasi pembacaan aktual AI-204 (normal operasional 3.0% O₂). Jika O₂ > 7%, sistem otomatis menutup V6 dan membuka V23.",
+          "Periksa tekanan Fuel Oil Supply PI-165 (~25.0 Bar) dan Return PI-166 (12.8–17.0 Bar sesuai beban).",
+          "Periksa flowmeter sampel gas di O2 Analyzer Panel (Item 232) dan pastikan filter/water trap bersih.",
+          "Lakukan kalibrasi Zero & Span pada O2 Analyzer bila pembacaan menyimpang dari kondisi pembakaran."
+        ],
+        manualRef: "Chapter 4 (Sub-bab 4.2.4, Hal. 4-2), Chapter 6 (Sub-bab 6.6, Hal. 6-5), Commissioning Report & Parts List Item 232"
+      },
+
+      // --- PRESSURE ALARMS ---
+      {
+        id: "PAh-182",
+        code: "PAh 182 / PAll 182 / PAI 187",
+        title: "Deck Main Inert Gas Pressure High / Low-Low / Low",
+        category: "Pressure",
+        severity: "CRITICAL",
+        setpoint: "High (PAh 182): 1.450 mmWG (Group C-1) | Low-Low (PAll 182): 50 mmWG (Group E) | Low (PAI 187): 100 mmWG",
+        alarmGroup: "Group C-1 (High) / Group E (Low-Low ESD Cargo Pumps)",
+        components: [
+          "Pressure Transmitter PT-182 & PT-187 (Deck Main Line)",
+          "Pressure Control Valve V1 / V2 (Item 1 & Item 2)",
+          "Pressure/Vacuum Breaker (Item 252, Part No. M1271-001)",
+          "Deck Water Seal (Item 250, Part No. M1287-002)",
+          "Deck Isolating Valve & Cargo Tank P/V Valves"
+        ],
+        causes: [
+          "PAh 182 (>1450 mmWG): Laju pemuatan (Loading) terlalu cepat atau katup P/V tangki muatan tertahan/tersumbat.",
+          "PAI 187 (<100 mmWG) / PAll 182 (<50 mmWG): Laju pembongkaran (Discharging) melebihi kapasitas suplai IGS (4.500 Nm³/h) atau kebocoran pada P/V Breaker.",
+          "PAll 182 memicu Group E (trip otomatis Cargo Pumps untuk mencegah vakum pada tangki)."
+        ],
+        steps: [
+          "Jika PAh 182 aktif: Kurangi laju loading segera dan periksa bukaan katup ventilasi / P/V valve tangki.",
+          "Jika PAI 187 / PAll 182 aktif: Kurangi rate Cargo Pumps segera agar tekanan deck main kembali di atas 200–800 mmWG.",
+          "Periksa level cairan glycol/air pada P/V Breaker (Item 252) dan pastikan tidak terjadi blow-out.",
+          "Periksa posisi bukaan Main Control Valve V6 (Item 6) dan Vent Valve V23 (Item 23)."
+        ],
+        manualRef: "Chapter 3 (Hal. 3-2), Chapter 7 (Emergency Procedures, Hal. 7-1), Commissioning Report & Parts List Item 252"
+      },
+      {
+        id: "PAI-183",
+        code: "PAI 183 / PAll 183",
+        title: "Seawater Supply Pressure Low / Low-Low / ESD",
+        category: "Seawater",
+        severity: "CRITICAL",
+        setpoint: "Low (PAI 183): 1.5 Bar (Group D) | Low-Low (PAll 183): 1.3 Bar (Group B1-1) | ESD: 1.0 Bar (Group A-3)",
+        alarmGroup: "Group D (1.5 Bar) / Group B1-1 (1.3 Bar) / Group A-3 ESD (1.0 Bar)",
+        components: [
+          "Seawater Inlet Pressure Gauge PI-164 (Normal: 2.1 – 2.3 Bar)",
+          "Cooling Jacket Pressure Gauge PI-162 (Normal: 0.8 Bar)",
+          "SW Supply Control Valves & Strainer",
+          "Burner / Scrubber Tower (Item 253, Part No. M1252-001)"
+        ],
+        causes: [
+          "Sea chest strainer tersumbat kotoran laut atau katup hisap/tekan pompa SW kurang terbuka.",
+          "Pompa Seawater IGS mengalami kavitasi atau trip.",
+          "Terjadi gangguan bersamaan pada beberapa konsumen SW di kamar mesin."
+        ],
+        steps: [
+          "Periksa tekanan PI-164 (normal 2.1–2.3 Bar, kebutuhan sistem ~235 m³/h).",
+          "Bersihkan strainer air laut dan pastikan katup suplai SW menuju Scrubber & Cooling Jacket terbuka penuh.",
+          "Jika tekanan turun hingga 1.0 Bar (Group A-3), sistem melakukan Emergency Shutdown (ESD) untuk mencegah kerusakan panas pada Scrubber."
+        ],
+        manualRef: "Chapter 2 (Hal. 2-1), Chapter 6 (Sub-bab 6.12.4, Hal. 6-10) & Commissioning Report"
+      },
+      {
+        id: "PAI-184",
+        code: "PAI 184 / PALL 184",
+        title: "Instrument Air Pressure Low / Low-Low Shutdown",
+        category: "Air/Ignition",
+        severity: "CRITICAL",
+        setpoint: "Low (PAI 184): 5.5 Bar (Group D) | Low-Low (PALL 184): 5.0 Bar (Group A-1 Shutdown)",
+        alarmGroup: "Group D (5.5 Bar) / Group A-1 (5.0 Bar)",
+        components: [
+          "Instrument Air Pressure Gauge PI-160 (Normal: 6.7 – 6.8 Bar)",
+          "Air Reduction Valve (Item 262, Part No. M1833-005, Max 7 Bar)",
+          "Pneumatic Actuators Valve V1, V2, V6, V23",
+          "Instrument Air Dryer & Filter Regulator"
+        ],
+        causes: [
+          "Kebocoran pada pipa udara kontrol pneumatik atau aktuator katup IGS.",
+          "Filter udara instrumen tersumbat atau kondensat air penuh.",
+          "Pressure Reduction Valve (Item 262) salah setel atau bermasalah, atau suplai udara kamar mesin turun."
+        ],
+        steps: [
+          "Periksa pembacaan manometer PI-160 (normal 6.7–6.8 Bar).",
+          "Periksa dan buang kondensat pada filter regulator serta cek kebocoran sambungan pneumatik.",
+          "Periksa setelan Reduction Valve Item 262 (M1833-005) agar stabil di bawah 7.0 Bar."
+        ],
+        manualRef: "Chapter 6 (Sub-bab 6.12.7, Hal. 6-11), Commissioning Report & Parts List Item 262"
+      },
+      {
+        id: "PAI-185",
+        code: "PAI 185 / PAll 185",
+        title: "Fuel Oil Supply Pressure Low / Low-Low",
+        category: "Fuel Oil",
+        severity: "WARNING",
+        setpoint: "Low (PAI 185): 15.0 Bar (Group D) | Low-Low (PAll 185): 13.0 Bar (Group B1-1 Trip Burner)",
+        alarmGroup: "Group D (15 Bar) / Group B1-1 (13 Bar)",
+        components: [
+          "Fuel Oil Supply Gauge PI-165 (Normal: 25.0 – 25.3 Bar)",
+          "Fuel Oil Return Gauge PI-166 (Normal: 12.8 – 17.0 Bar)",
+          "Fuel Oil Pump No. 1 / No. 2 (4.0 kW) & Duplex Filter",
+          "Pressure Control Valve Item 50 & Oil Nozzle (Item 86, Part No. M1471-001)"
+        ],
+        causes: [
+          "Filter bahan bakar (MGO) tersumbat atau katup hisap tangki harian tertutup sebagian.",
+          "Terdapat udara terjebak di dalam pipa hisap pompa bahan bakar.",
+          "Katup pengatur tekanan (Item 50) tidak berfungsi atau pompa FO mengalami keausan."
+        ],
+        steps: [
+          "Periksa pembacaan PI-165 (normal 25.0–25.3 Bar) dan ganti operasi ke Fuel Oil Pump cadangan jika perlu.",
+          "Pindahkan handle Duplex Filter FO dan bersihkan elemen saringannya.",
+          "Periksa tekanan balik (Return) pada PI-166 dan pastikan tidak ada kebocoran pada saluran bahan bakar."
+        ],
+        manualRef: "Chapter 6 (Sub-bab 6.12.3, Hal. 6-10), Commissioning Report & Parts List Item 86, 50"
+      },
+      {
+        id: "PAI-189",
+        code: "PAI 189",
+        title: "Deck Water Seal (DWS) Seawater Supply Pressure Low",
+        category: "Seawater",
+        severity: "WARNING",
+        setpoint: "Low (PAI 189): 2.0 Bar (Group D-2)",
+        alarmGroup: "Group D-2 (2.0 Bar)",
+        components: [
+          "Deck Water Seal Unit (Item 250, Part No. M1287-002)",
+          "DWS Pressure Gauge PI-169 (Normal: 3.0 Bar)",
+          "Dedicated DWS Seawater Pump / Booster Line (Flow ~4.0 m³/h)"
+        ],
+        causes: [
+          "Pompa suplai air laut khusus Deck Water Seal bermasalah atau strainer tersumbat.",
+          "Katup isolasi menuju DWS (Item 250) tercekik sehingga tekanan turun di bawah 2.0 Bar."
+        ],
+        steps: [
+          "Segera periksa PI-169 (normal operasional 3.0 Bar) dan pastikan aliran air laut 4.0 m³/h menuju DWS terjaga.",
+          "Deck Water Seal adalah penghalang balik utama (non-return barrier) gas hidrokarbon dari tangki muatan ke ruang mesin; jangan operasikan IGS tanpa water seal yang valid."
+        ],
+        manualRef: "Chapter 3 (Hal. 3-2), Chapter 6 (Hal. 6-7), Commissioning Report & Parts List Item 250"
+      },
+
+      // --- TEMPERATURE ALARMS ---
+      {
+        id: "TAh-178",
+        code: "TAh 178 / TAhh 178",
+        title: "Seawater Cooling Jacket Outlet Temperature High / High-High",
+        category: "Temperature",
+        severity: "CRITICAL",
+        setpoint: "High (TAh 178): 50°C (Group D) | High-High (TAhh 178): 55°C (Group B1-1) | Normal ΔT: Max +13°C di atas SW Inlet",
+        alarmGroup: "Group D (50°C) / Group B1-1 (55°C)",
+        components: [
+          "Temperature Sensor TI-178 (Normal: 20–23°C saat SW Inlet 17°C)",
+          "Cooling Jacket Pressure PI-162 (Normal: 0.8 Bar)",
+          "Combustion Chamber & Scrubber Tower (Item 253, Part No. M1252-001)"
+        ],
+        causes: [
+          "Aliran air pendingin menuju jaket ruang bakar berkurang akibat penyumbatan kerak/lumpur.",
+          "Katup suplai cooling jacket kurang terbuka atau tekanan SW inlet menurun."
+        ],
+        steps: [
+          "Bandingkan suhu TI-178 dengan suhu SW Inlet TI-175 (selisih normal maksimal +13°C).",
+          "Periksa tekanan cooling jacket PI-162 (normal 0.8 Bar) dan buka penuh katup suplai pendingin.",
+          "Jika suhu mencapai 55°C (TAhh 178), burner otomatis trip (Group B1-1)."
+        ],
+        manualRef: "Chapter 6 (Sub-bab 6.12.8, Hal. 6-11), Commissioning Report & Parts List Item 253"
+      },
+      {
+        id: "TAh-188",
+        code: "TAh 188 / TAHH 188",
+        title: "Inert Gas Outlet Temperature High / High-High / ESD",
+        category: "Temperature",
+        severity: "CRITICAL",
+        setpoint: "High (TAh 188): 65°C (Group D) | High-High (TAHH 188): 73°C (Group B1-1) | ESD: 75°C (Group A-3)",
+        alarmGroup: "Group D (65°C) / Group B1-1 (73°C) / Group A-3 ESD (75°C)",
+        components: [
+          "IG Outlet Temperature Sensor TI-179 (Normal: 22–24°C, Max +5°C di atas SW Inlet)",
+          "Scrubber Spray Nozzles & Demister Pad (Item 253, Part No. M1252-001)",
+          "Seawater Supply PI-164 (2.1–2.3 Bar)"
+        ],
+        causes: [
+          "Suplai air laut ke menara Scrubber tidak mencukupi atau spray nozzle tersumbat.",
+          "Beban pembakaran terlalu tinggi sementara aliran air pendingin rendah."
+        ],
+        steps: [
+          "Periksa TI-179 vs TI-175 (normal beda suhu ≤ 5°C). Jika > 65°C, periksa segera aliran SW ke Scrubber.",
+          "Periksa tekanan PI-164 dan inspeksi spray nozzle scrubber saat unit berhenti.",
+          "Pada suhu 75°C, sistem melakukan ESD (Group A-3) untuk melindungi pipa deck dan tangki muatan."
+        ],
+        manualRef: "Chapter 6 (Sub-bab 6.12.6, Hal. 6-11), Commissioning Report & Parts List Item 253"
+      },
+
+      // --- LEVEL ALARMS ---
+      {
+        id: "LAI-191",
+        code: "LAI 191 / LAh 193 / LAHH 193-2 / LAI 194",
+        title: "Scrubber & Deck Water Seal Level Alarms (High / Low)",
+        category: "Seawater",
+        severity: "CRITICAL",
+        setpoint: "LAI 191: Scrubber Level Low | LAh 193 / LAHH 193-2: Scrubber Level High-High (Auto Stop Plant) | LAI 194: DWS Level Low",
+        alarmGroup: "Group B1-1 / Group A-3 (High Water Carry-over Protection)",
+        components: [
+          "Level Switches LS-191, LS-193, LS-193-2 (Scrubber Bottom)",
+          "Level Switch LS-194 (Deck Water Seal Item 250)",
+          "Scrubber Overboard Drain Valve & Loop Seal"
+        ],
+        causes: [
+          "LAh 193 / LAHH 193-2: Pipa pembuangan air laut (overboard drain) scrubber tersumbat atau tekanan balik overboard tinggi saat kapal sarat penuh.",
+          "LAI 191 / LAI 194: Suplai air laut ke scrubber atau DWS terputus."
+        ],
+        steps: [
+          "Periksa katup overboard drain scrubber dan pastikan tidak ada sumbatan.",
+          "Pastikan pipa drain memiliki kemiringan bebas hambatan dan tekanan balik overboard tidak melebihi batas desain.",
+          "Untuk LAI 194, pastikan DWS terisi air hingga level normal sebelum mengoperasikan blower."
+        ],
+        manualRef: "Chapter 6 (Sub-bab 6.12.5, Hal. 6-10) & Parts List Item 250, 253"
+      },
+
+      // --- BLOWER MOTOR CURRENT ---
+      {
+        id: "IAI-103",
+        code: "IAI 103 / IAll 103 / IALL 103-2 (Blower 1) & 104 (Blower 2)",
+        title: "Combustion Air Blower Motor Current Low / Low-Low / ESD",
+        category: "Blower/Valve",
+        severity: "CRITICAL",
+        setpoint: "Low: 55 A (Group D) | Low-Low: 50 A (Group B2-1) | ESD: 3 A di bawah IAll (Group A-3) | Overload: 130 A",
+        alarmGroup: "Group D (55A) / Group B2-1 (50A) / Group A-3 ESD",
+        components: [
+          "Combustion Air Blower No. 1 & No. 2 (75 kW, 440V, 60Hz)",
+          "Ammeter II-103 / II-104 (Normal: 79A @25% s/d 105A @100%; Closed Valve: 44–45A)",
+          "Blower Inlet Damper / Control Valve V1 & V2 (Item 1 & 2)"
+        ],
+        causes: [
+          "Arus terlalu rendah (<55A): Katup hisap/tekan blower (V1/V2) gagal membuka penuh setelah start (arus closed valve 44–45A) atau belt/kopling slip.",
+          "Arus tinggi (>130A): Beban berlebih atau gangguan mekanis pada impeller/bearing motor."
+        ],
+        steps: [
+          "Periksa pembacaan ampere II-103/104 (normal beban: 105A @100%, 96A @75%, 87A @50%, 79A @25%).",
+          "Pastikan katup pneumatik blower (Item 1 / Item 2) membuka penuh dan tekanan udara instrumen normal (6.7–6.8 Bar).",
+          "Jika Blower 1 bermasalah, alihkan operasi ke Blower 2 melalui selektor panel kontrol."
+        ],
+        manualRef: "Chapter 5 (Hal. 5-1), Commissioning Report & Parts List Item 1, 2"
+      },
+
+      // --- FLAME SCANNER & IGNITION ---
+      {
+        id: "BS-200",
+        code: "BS 200 (Flame On/Off Failure)",
+        title: "Flame Scanner Failure / Flame Out During Operation",
+        category: "Air/Ignition",
+        severity: "CRITICAL",
+        setpoint: "Flame Signal Loss > 2–3 detik (Auto Trip Burner & Close FO Solenoid)",
+        alarmGroup: "Group B1-1 (Burner Safety Shutdown)",
+        components: [
+          "Flame Scanner (Item 200, Part No. M0086-001)",
+          "Glow Plug / Igniter (Item 89, Part No. M3586-001)",
+          "Ignition Nozzle (Item 88, Part No. M0105-003)",
+          "Main Oil Nozzle (Item 86, Part No. M1471-001)"
+        ],
+        causes: [
+          "Kaca lensa Flame Scanner (Item 200) kotor tertutup jelaga/embun.",
+          "Nyala api burner padam akibat air dalam bahan bakar (MGO), tekanan FO drop, atau rasio udara-bahan bakar tidak tepat.",
+          "Glow Plug (Item 89) lemah atau Ignition Nozzle (Item 88) tersumbat saat proses penyalaan."
+        ],
+        steps: [
+          "Lepas dan bersihkan lensa Flame Scanner (Item 200, M0086-001) dengan kain lembut kering; pastikan udara pendingin scanner lancar.",
+          "Drain tangki harian bahan bakar untuk membuang kandungan air dan periksa filter FO.",
+          "Periksa kondisi Glow Plug (Item 89) dan kebersihan tip Ignition Nozzle (Item 88)."
+        ],
+        manualRef: "Chapter 6 (Sub-bab 6.4 & 6.12.2, Hal. 6-4, 6-10) & Parts List Item 86, 88, 89, 200"
+      },
+
+      // --- SPECIFIC PANEL INDICATORS (H-CODES & S315) ---
+      {
+        id: "H-14-17-22",
+        code: "H 14 / H 17 / H 22",
+        title: "Control Voltage & Power Supply Fault Indicators",
+        category: "Air/Ignition",
+        severity: "WARNING",
+        setpoint: "24V DC / 230V AC Control Power Normal",
+        alarmGroup: "Control Panel Status / Power Fault",
+        components: [
+          "Main Switchboard 440V / 230V Breaker & 24V DC Power Supply Unit",
+          "Emergency Stop Pushbutton S315",
+          "Control Panel Fuses & Relays"
+        ],
+        causes: [
+          "H 14: Tegangan kontrol utama belum aktif atau MCB di dalam panel kontrol trip.",
+          "H 17 / H 22: Gangguan suplai daya ke rangkaian pengaman atau trafo kontrol."
+        ],
+        steps: [
+          "Periksa posisi Emergency Stop (S315) di CCR dan lokal; pastikan sudah di-reset.",
+          "Periksa MCB, sekring (fuses), dan output 24V DC pada kabinet kontrol IGS.",
+          "Tekan tombol Lamp Test dan Alarm Reset setelah sumber tegangan normal."
+        ],
+        manualRef: "Chapter 5 (Sub-bab 5.1.1, Hal. 5-1) & Chapter 6 (Sub-bab 6.12.1, Hal. 6-10)"
+      },
+      {
+        id: "H-83-129-300",
+        code: "H 83-1/2 / H 129/130 / H 300 / S315",
+        title: "Burner Valve Position, Interlock & Emergency Stop Indicators",
+        category: "Blower/Valve",
+        severity: "CRITICAL",
+        setpoint: "Limit Switch Valve Open/Close & Interlock Loop Closed",
+        alarmGroup: "Sequence Interlock / ESD",
+        components: [
+          "Pneumatic Control Valves Item 1, 2, 6, 23, 50 & Limit Switches",
+          "Emergency Stop Switch S315",
+          "Fuel Oil Solenoid Valves"
+        ],
+        causes: [
+          "H 83-1/2: Kegagalan konfirmasi posisi katup/blower selama urutan start.",
+          "H 129/130: Ketidaksesuaian posisi limit switch katup utama V6 (Item 6) atau vent valve V23 (Item 23).",
+          "H 300 / S315: Tombol Emergency Stop S315 ditekan atau sinyal ESD eksternal dari Cargo Control Room aktif."
+        ],
+        steps: [
+          "Periksa indikasi posisi limit switch pada katup V6 (Item 6) dan V23 (Item 23); pastikan tidak macet secara mekanis.",
+          "Pastikan tekanan udara instrumen PI-160 berada di 6.7–6.8 Bar.",
+          "Periksa status S315 dan pastikan tidak ada kondisi trip aktif sebelum menekan Reset."
+        ],
+        manualRef: "Chapter 5 (Sub-bab 5.2.2, Hal. 5-4) & Chapter 8 (Control System Diagram)"
+      },
+
+      // --- 8 GEJALA GANGGUAN SPESIFIK BAB 6.12 ---
+      {
+        id: "6.12.1",
+        code: "Bab 6.12.1",
+        title: "Control Voltage Not On (Tegangan Kontrol Tidak Menyala)",
+        category: "Air/Ignition",
+        severity: "WARNING",
+        setpoint: "Lampu Indikator Power On Aktif",
+        alarmGroup: "Troubleshooting Guide 6.12.1",
+        components: [
+          "Main Breaker di Engine Control Room / Switchboard",
+          "Control Transformer & 24V DC PSU",
+          "Emergency Stop S315"
+        ],
+        causes: [
+          "Breaker utama dari switchboard kapal belum di-ON-kan.",
+          "Sekring (fuse) rangkaian kontrol putus atau tombol Emergency Stop S315 dalam posisi tertekan."
+        ],
+        steps: [
+          "Pastikan breaker suplai daya 440V/230V ke panel IGS dalam posisi ON.",
+          "Periksa dan ganti sekring kontrol yang putus sesuai kapasitasnya.",
+          "Pastikan tombol Emergency Stop S315 sudah dilepas (released)."
+        ],
+        manualRef: "Chapter 6, Sub-bab 6.12.1, Halaman 6-10"
+      },
+      {
+        id: "6.12.2",
+        code: "Bab 6.12.2",
+        title: "Ignition Does Not Take Place (Penyalaan Burner Gagal)",
+        category: "Air/Ignition",
+        severity: "CRITICAL",
+        setpoint: "Pre-purge 90s → Glow Plug 30s → Ignition Flame Detected",
+        alarmGroup: "Troubleshooting Guide 6.12.2",
+        components: [
+          "Glow Plug (Item 89, Part No. M3586-001)",
+          "Ignition Nozzle (Item 88, Part No. M0105-003)",
+          "Oil Nozzle (Item 86, Part No. M1471-001)",
+          "Flame Scanner (Item 200, Part No. M0086-001)"
+        ],
+        causes: [
+          "Glow Plug (Item 89) tidak memijar (putus/rusak) atau tegangan suplai ke glow plug hilang.",
+          "Ignition Nozzle (Item 88) tersumbat kotoran atau posisi elektroda/nozzle bergeser.",
+          "Terdapat udara di saluran bahan bakar penyalaan atau katup solenoid FO ignition tidak membuka."
+        ],
+        steps: [
+          "Periksa tahanan dan pijaran Glow Plug (Item 89, M3586-001); ganti jika elemen putus.",
+          "Bersihkan Ignition Nozzle (Item 88, M0105-003) dengan solar bersih/udara bertekanan (jangan gunakan kawat baja keras).",
+          "Periksa tekanan bahan bakar penyalaan dan bersihkan lensa Flame Scanner (Item 200)."
+        ],
+        manualRef: "Chapter 6, Sub-bab 6.12.2, Halaman 6-10 & Parts List Item 86, 88, 89, 200"
+      },
+      {
+        id: "6.12.3",
+        code: "Bab 6.12.3",
+        title: "Fuel Oil Pressure Too Low (Tekanan Bahan Bakar Terlalu Rendah)",
+        category: "Fuel Oil",
+        severity: "WARNING",
+        setpoint: "Normal Supply: 25.0–25.3 Bar | Alarm Low: 15 Bar | Low-Low: 13 Bar",
+        alarmGroup: "Troubleshooting Guide 6.12.3",
+        components: [
+          "Fuel Oil Pump (4.0 kW) & Suction Strainer",
+          "Pressure Regulating Valve (Item 50)",
+          "Pressure Gauges PI-165 & PI-166"
+        ],
+        causes: [
+          "Strainer hisap pompa bahan bakar kotor/tersumbat.",
+          "Katup tangki harian FO belum terbuka penuh atau level tangki rendah.",
+          "Regulating valve (Item 50) macet terbuka atau pompa FO mengalami keausan."
+        ],
+        steps: [
+          "Periksa level MGO di tangki harian dan pastikan katup suplai terbuka penuh.",
+          "Bersihkan strainer bahan bakar dan jalankan pompa cadangan (standby pump).",
+          "Periksa dan stel ulang Pressure Regulating Valve (Item 50) hingga PI-165 terbaca ~25 Bar."
+        ],
+        manualRef: "Chapter 6, Sub-bab 6.12.3, Halaman 6-10 & Parts List Item 50"
+      },
+      {
+        id: "6.12.4",
+        code: "Bab 6.12.4",
+        title: "Seawater Pressure Too Low (Tekanan Air Laut Terlalu Rendah)",
+        category: "Seawater",
+        severity: "CRITICAL",
+        setpoint: "Normal Inlet: 2.1–2.3 Bar | Alarm Low: 1.5 Bar | Low-Low: 1.3 Bar | ESD: 1.0 Bar",
+        alarmGroup: "Troubleshooting Guide 6.12.4",
+        components: [
+          "Seawater Pump & Sea Chest Strainer",
+          "Pressure Gauge PI-164 & Switch PAI 183",
+          "Scrubber Tower (Item 253, Part No. M1252-001)"
+        ],
+        causes: [
+          "Filter air laut tersumbat lumpur/biota laut.",
+          "Pompa air laut kemasukan udara (air-bound) atau katup discharge tertutup sebagian."
+        ],
+        steps: [
+          "Periksa vakum/tekanan pompa air laut dan lakukan venting udara pada rumah pompa.",
+          "Bersihkan sea chest strainer dan pastikan seluruh katup jalur Scrubber terbuka penuh."
+        ],
+        manualRef: "Chapter 6, Sub-bab 6.12.4, Halaman 6-10"
+      },
+      {
+        id: "6.12.5",
+        code: "Bab 6.12.5",
+        title: "Seawater Level in Cooling Tower Too High (Level Air di Scrubber Terlalu Tinggi)",
+        category: "Seawater",
+        severity: "CRITICAL",
+        setpoint: "Level Switch LAh 193 / LAHH 193-2 Normal",
+        alarmGroup: "Troubleshooting Guide 6.12.5",
+        components: [
+          "Scrubber / Cooling Tower (Item 253, Part No. M1252-001)",
+          "Overboard Drain Line & Non-Return Valve",
+          "Level Switches LS-193 & LS-193-2"
+        ],
+        causes: [
+          "Saluran pembuangan air laut (overboard drain) tersumbat atau katup overboard tertutup.",
+          "Sarang demister atau dasar scrubber tertutup endapan jelaga."
+        ],
+        steps: [
+          "Pastikan katup overboard drain dalam posisi terbuka penuh.",
+          "Periksa apakah terdapat penyumbatan pada pipa loop seal pembuangan dan bersihkan."
+        ],
+        manualRef: "Chapter 6, Sub-bab 6.12.5, Halaman 6-10 & Parts List Item 253"
+      },
+      {
+        id: "6.12.6",
+        code: "Bab 6.12.6",
+        title: "Inert Gas Temperature > 5°C Above SW Inlet (Suhu Gas Inert Terlalu Tinggi)",
+        category: "Temperature",
+        severity: "WARNING",
+        setpoint: "ΔT (TI-179 minus TI-175) ≤ 5°C | Alarm High: 65°C | ESD: 75°C",
+        alarmGroup: "Troubleshooting Guide 6.12.6",
+        components: [
+          "Temp. Indicators TI-179 (IG Outlet) & TI-175 (SW Inlet)",
+          "Scrubber Spray Nozzles & Packing (Item 253, Part No. M1252-001)"
+        ],
+        causes: [
+          "Aliran air pendingin ke menara Scrubber kurang (tekanan SW rendah).",
+          "Spray nozzle di dalam Scrubber tersumbat atau rusak sehingga pendinginan gas tidak merata."
+        ],
+        steps: [
+          "Periksa tekanan SW inlet PI-164 (harus 2.1–2.3 Bar) dan pastikan katup ke scrubber terbuka penuh.",
+          "Saat unit mati, buka manhole scrubber untuk memeriksa dan membersihkan spray nozzle."
+        ],
+        manualRef: "Chapter 6, Sub-bab 6.12.6, Halaman 6-11 & Commissioning Report"
+      },
+      {
+        id: "6.12.7",
+        code: "Bab 6.12.7",
+        title: "Instrument Air Pressure Too Low (Tekanan Udara Instrumen Rendah)",
+        category: "Air/Ignition",
+        severity: "CRITICAL",
+        setpoint: "Normal: 6.7–6.8 Bar | Alarm Low: 5.5 Bar | Low-Low Shutdown: 5.0 Bar",
+        alarmGroup: "Troubleshooting Guide 6.12.7",
+        components: [
+          "Air Reduction Valve (Item 262, Part No. M1833-005)",
+          "Instrument Air Filter/Regulator & PI-160",
+          "Pneumatic Actuators (Item 1, 2, 6, 23)"
+        ],
+        causes: [
+          "Filter udara instrumen kotor/tersumbat atau kebocoran pada jalur pipa pneumatik.",
+          "Reduction Valve (Item 262) mengalami penyumbatan atau tekanan udara kontrol kamar mesin drop."
+        ],
+        steps: [
+          "Periksa PI-160 (normal 6.7–6.8 Bar) dan buang air kondensat dari filter udara.",
+          "Periksa kebocoran pada aktuator katup V1, V2, V6, V23 serta periksa Reduction Valve Item 262."
+        ],
+        manualRef: "Chapter 6, Sub-bab 6.12.7, Halaman 6-11 & Parts List Item 262"
+      },
+      {
+        id: "6.12.8",
+        code: "Bab 6.12.8",
+        title: "SW Temp Outlet Cooling Jacket > 13°C Above SW Inlet",
+        category: "Temperature",
+        severity: "WARNING",
+        setpoint: "ΔT (TI-178 minus TI-175) ≤ 13°C | Alarm High: 50°C | Trip: 55°C",
+        alarmGroup: "Troubleshooting Guide 6.12.8",
+        components: [
+          "Temp. Indicators TI-178 (Jacket Outlet) & TI-175 (SW Inlet)",
+          "Cooling Jacket Pressure PI-162 (Normal: 0.8 Bar)",
+          "Burner Cooling Jacket (Item 253)"
+        ],
+        causes: [
+          "Aliran air pendingin melalui jaket ruang bakar terhambat kerak atau katup suplai tercekik.",
+          "Tekanan air laut masuk kurang."
+        ],
+        steps: [
+          "Periksa tekanan cooling jacket PI-162 (normal 0.8 Bar) dan buka penuh katup pengatur aliran jaket.",
+          "Lakukan pembilasan (flushing) pada ruang cooling jacket jika endapan lumpur/kerak terdeteksi."
+        ],
+        manualRef: "Chapter 6, Sub-bab 6.12.8, Halaman 6-11 & Commissioning Report"
+      }
+    ];
+
+    // =========================================================================
+    // 2. COMMISSIONING REPORT RUNNING DATA (BLOWER 1 & BLOWER 2)
+    // =========================================================================
+    const RUNNING_DATA = {
+      1: [
+        { param: "Blower Load (II-103 / P1)", v100: "105 A", v75: "96 A", v50: "87 A", v25: "79 A" },
+        { param: "Oxygen Content (AI-204)", v100: "3.0 %", v75: "3.0 %", v50: "3.0 %", v25: "3.0 %" },
+        { param: "FO Supply Press (PI-165)", v100: "25.0 Bar", v75: "25.0 Bar", v50: "25.1 Bar", v25: "25.3 Bar" },
+        { param: "FO Return Press (PI-166)", v100: "17.0 Bar", v75: "15.2 Bar", v50: "13.5 Bar", v25: "12.8 Bar" },
+        { param: "SW Inlet Press (PI-164)", v100: "2.2 Bar", v75: "2.2 Bar", v50: "2.3 Bar", v25: "2.3 Bar" },
+        { param: "Cooling Jacket Press (PI-162)", v100: "0.8 Bar", v75: "0.8 Bar", v50: "0.8 Bar", v25: "0.8 Bar" },
+        { param: "Deck Water Seal Press (PI-169)", v100: "3.0 Bar", v75: "3.0 Bar", v50: "3.0 Bar", v25: "3.0 Bar" },
+        { param: "Combustion Air Inlet (PI-161)", v100: "0.24 Bar", v75: "0.25 Bar", v50: "0.27 Bar", v25: "0.29 Bar" },
+        { param: "IG Outlet Gen. Press (PI-167)", v100: "0.15 Bar", v75: "0.18 Bar", v50: "0.21 Bar", v25: "0.25 Bar" },
+        { param: "Instrument Air Press (PI-160)", v100: "6.7 Bar", v75: "6.7 Bar", v50: "6.8 Bar", v25: "6.8 Bar" },
+        { param: "SW Inlet Temp (TI-175)", v100: "17 °C", v75: "17 °C", v50: "17 °C", v25: "17 °C" },
+        { param: "IG Outlet Temp (TI-179)", v100: "23 °C", v75: "23 °C", v50: "22 °C", v25: "22 °C" },
+        { param: "SW Jacket Outlet Temp (TI-178)", v100: "23 °C", v75: "22 °C", v50: "21 °C", v25: "20 °C" }
+      ],
+      2: [
+        { param: "Blower Load (II-104 / P2)", v100: "105 A", v75: "96 A", v50: "87 A", v25: "79 A" },
+        { param: "Oxygen Content (AI-204)", v100: "3.0 %", v75: "3.0 %", v50: "3.0 %", v25: "3.0 %" },
+        { param: "FO Supply Press (PI-165)", v100: "25.0 Bar", v75: "25.1 Bar", v50: "25.2 Bar", v25: "25.3 Bar" },
+        { param: "FO Return Press (PI-166)", v100: "17.0 Bar", v75: "15.2 Bar", v50: "13.5 Bar", v25: "12.8 Bar" },
+        { param: "SW Inlet Press (PI-164)", v100: "2.1 Bar", v75: "2.2 Bar", v50: "2.2 Bar", v25: "2.3 Bar" },
+        { param: "Cooling Jacket Press (PI-162)", v100: "0.8 Bar", v75: "0.8 Bar", v50: "0.8 Bar", v25: "0.8 Bar" },
+        { param: "Deck Water Seal Press (PI-169)", v100: "3.0 Bar", v75: "3.0 Bar", v50: "3.0 Bar", v25: "3.0 Bar" },
+        { param: "Combustion Air Inlet (PI-161)", v100: "0.24 Bar", v75: "0.26 Bar", v50: "0.27 Bar", v25: "0.29 Bar" },
+        { param: "IG Outlet Gen. Press (PI-167)", v100: "0.16 Bar", v75: "0.19 Bar", v50: "0.22 Bar", v25: "0.25 Bar" },
+        { param: "Instrument Air Press (PI-160)", v100: "6.8 Bar", v75: "6.8 Bar", v50: "6.8 Bar", v25: "6.8 Bar" },
+        { param: "SW Inlet Temp (TI-175)", v100: "17 °C", v75: "17 °C", v50: "17 °C", v25: "17 °C" },
+        { param: "IG Outlet Temp (TI-179)", v100: "24 °C", v75: "23 °C", v50: "22 °C", v25: "22 °C" },
+        { param: "SW Jacket Outlet Temp (TI-178)", v100: "23 °C", v75: "22 °C", v50: "21 °C", v25: "20 °C" }
+      ]
+    };
+
+    // =========================================================================
+    // 3. SOP & MAINTENANCE DATA (CHAPTER 5, 6.11, 7)
+    // =========================================================================
+    const SOP_PROCEDURES = [
+      {
+        id: "sop-before-start",
+        title: "1. Before Start Checklist (Persiapan Sebelum Start)",
+        ref: "Chapter 5, Sub-bab 5.1.1, Hal. 5-1",
+        badge: "PRE-START",
+        badgeColor: "cyan",
+        steps: [
+          "Pastikan tegangan kontrol (Control Voltage) ON dan tidak ada indikator alarm aktif pada panel.",
+          "Pastikan suplai Instrument Air tersedia pada tekanan normal 6.7–6.8 Bar (PI-160).",
+          "Jalankan pompa Seawater Scrubber (PI-164: 2.1–2.3 Bar) dan pastikan Cooling Jacket terisi penuh (PI-162: 0.8 Bar).",
+          "Pastikan suplai air laut menuju Deck Water Seal (Item 250) aktif pada tekanan 3.0 Bar (PI-169) dan level normal.",
+          "Buka katup bahan bakar MGO dari tangki harian dan pastikan filter dalam kondisi bersih.",
+          "Nyalakan O2 Analyzer Panel (Item 232) minimal 15–30 menit sebelum operasi dan verifikasi kalibrasi Zero & Span (20.9% O₂).",
+          "Pastikan Deck Isolating Valve & katup tangki muatan yang akan di-inert sudah sesuai rencana muat/bongkar."
+        ]
+      },
+      {
+        id: "sop-auto-start",
+        title: "2. Normal Auto Start Sequence (Urutan Start Otomatis)",
+        ref: "Chapter 5, Sub-bab 5.1.2 & 5.2.2, Hal. 5-1 & 5-4",
+        badge: "AUTO SEQUENCE",
+        badgeColor: "emerald",
+        steps: [
+          "Pilih Blower 1 atau Blower 2 dan Fuel Oil Pump 1 atau 2, lalu tekan tombol START PLANT.",
+          "[T = 0s → 10s]: Pompa bahan bakar start dan sirkulasi MGO dimulai; katup Vent V23 terbuka penuh dan V6 ke deck tertutup.",
+          "[T = 17s]: Combustion Air Blower start dengan katup hisap tertutup (arus awal ~44–45 A) lalu membuka bertahap.",
+          "[T = 90s Pre-Purge]: Pembilasan ruang bakar (Pre-purging) berlangsung selama 90 detik untuk membuang sisa gas.",
+          "[T = 30s Glow Plug]: Glow Plug (Item 89) memanas selama 30 detik, diikuti pembukaan katup Ignition Nozzle (Item 88).",
+          "[T = +5s Main Burner]: Setelah api terdeteksi oleh Flame Scanner (BS 200), Main Oil Nozzle (Item 86) menyala dalam 5 detik.",
+          "Stabilisasi O₂: Kontroler HIC-204 mengatur rasio udara/FO hingga kadar O₂ turun < 5.0% (target 3.0% O₂), kemudian V6 membuka ke Deck Main dan V23 menutup."
+        ]
+      },
+      {
+        id: "sop-stop",
+        title: "3. Normal Stop & Post-Purge Procedure",
+        ref: "Chapter 5, Sub-bab 5.1.6, Hal. 5-3",
+        badge: "SHUTDOWN",
+        badgeColor: "amber",
+        steps: [
+          "Tutup katup utama suplai ke tangki muatan (Deck Isolating Valve) setelah tekanan tangki tercapai.",
+          "Tekan tombol STOP PLANT pada panel kontrol; katup V6 ke deck otomatis menutup dan V23 ke atmosfer terbuka.",
+          "Katup solenoid bahan bakar menutup seketika sehingga api burner padam.",
+          "Blower tetap berjalan otomatis untuk siklus Post-Purge (pendinginan ruang bakar dan pembersihan sisa gas).",
+          "Setelah suhu turun dan siklus post-purge selesai, blower dan pompa FO berhenti otomatis; biarkan SW ke DWS tetap beroperasi."
+        ]
+      },
+      {
+        id: "sop-emergency",
+        title: "4. Emergency Procedure: Total Failure of IGS",
+        ref: "Chapter 7, Sub-bab 7.1.1, Hal. 7-1 & SOLAS II-2",
+        badge: "EMERGENCY",
+        badgeColor: "rose",
+        steps: [
+          "HENTIKAN SEGERA seluruh kegiatan pembongkaran muatan (Discharging), ballasting tangki muatan, atau pencucian tangki (COW).",
+          "Tutup segera Deck Isolating Valve untuk mencegah aliran balik uap hidrokarbon dari tangki muatan.",
+          "Jaga tekanan positif di dalam tangki muatan dan pantau tekanan Deck Main (jangan sampai turun < 50 mmWG / vakum).",
+          "Laporkan segera kepada Nakhoda, Chief Officer, dan Chief Engineer; jangan lanjutkan operasi kargo hingga IGS kembali normal."
+        ]
+      }
+    ];
+
+    const MAINTENANCE_SCHEDULE = [
+      { interval: "Before Start", task: "Periksa level air di Deck Water Seal (Item 250) & Scrubber, cek tekanan Inst. Air (6.7–6.8 Bar), cek kalibrasi O2 Analyzer (Item 232), dan bersihkan kaca Flame Scanner (Item 200)." },
+      { interval: "Weekly (Mingguan)", task: "Uji fungsi alarm & trip simulasi (O2 High, Low SW Press, Flame Failure), periksa kondisi V-belt / kopling blower, dan drain kondensat filter udara instrumen." },
+      { interval: "Monthly (Bulanan)", task: "Buka dan bersihkan Oil Nozzle (Item 86) & Ignition Nozzle (Item 88), periksa ujung Glow Plug (Item 89), serta periksa gerakan penuh katup pneumatik V1, V2, V6, V23." },
+      { interval: "3 Months (3 Bulanan)", task: "Periksa dan bersihkan demister pad serta spray nozzle bagian atas Scrubber (Item 253); periksa kondisi P/V Breaker (Item 252) dan level cairan glycol." },
+      { interval: "6 Months (6 Bulanan)", task: "Inspeksi menyeluruh lining internal Scrubber & Deck Water Seal terhadap korosi, periksa impeller blower dari endapan jelaga, serta ganti filter udara O2 Analyzer." },
+      { interval: "1 Year (Tahunan)", task: "Kalibrasi menyeluruh seluruh pressure/temperature transmitter, overhaul katup pengatur tekanan FO (Item 50) & Reduction Valve (Item 262), serta ganti sel sensor O2 bila perlu." },
+      { interval: "2 Years / Dry Dock", task: "Overhaul lengkap pompa SW, pompa FO, motor blower (75 kW), serta inspeksi struktur internal Combustion Chamber, Scrubber Tower, dan overboard pipe." }
+    ];
+
+    // =========================================================================
+    // 4. STATE MANAGEMENT & LOCALSTORAGE LOGS
+    // =========================================================================
+    const STORAGE_KEY = "mt_hafnia_excel_igs_logs_v1";
+    let selectedCategory = "ALL";
+    let currentBlowerTab = 1;
+    let completedChecklist = JSON.parse(localStorage.getItem("mt_hafnia_sop_checks") || "{}");
+
+    const DEFAULT_SAMPLE_LOGS = [
+      {
+        id: "LOG-1001",
+        datetime: "2026-12-08T14:20",
+        operation: "Discharging",
+        alarmCode: "AAh 204 - Oxygen Content High (>5%)",
+        reading: "O2 = 5.3% | FO = 25.1 Bar | Blower = 96 A",
+        action: "Memeriksa sampel gas pada O2 Analyzer Panel (Item 232), membersihkan water trap filter, dan menyesuaikan rasio HIC-204. Kadar O2 kembali stabil di 3.0%.",
+        status: "Selesai",
+        inspector: "Muhammad Rizki - Deck Cadet / OOW"
+      },
+      {
+        id: "LOG-1002",
+        datetime: "2026-12-09T03:45",
+        operation: "Inerting",
+        alarmCode: "Bab 6.12.2 - Ignition Does Not Take Place",
+        reading: "FO Supply = 25.0 Bar | Inst. Air = 6.8 Bar",
+        action: "Inspeksi Glow Plug (Item 89, M3586-001) dan membersihkan jelaga pada ujung Ignition Nozzle (Item 88, M0105-003) serta lensa Flame Scanner (Item 200). Penyalaan kembali normal.",
+        status: "Selesai",
+        inspector: "Muhammad Rizki - Deck Cadet / OOW"
+      },
+      {
+        id: "LOG-1003",
+        datetime: "2026-12-09T08:10",
+        operation: "Topping Up",
+        alarmCode: "PAI 183 - Seawater Supply Pressure Low",
+        reading: "PI-164 = 1.6 Bar (Normal 2.2 Bar)",
+        action: "Membersihkan strainer sea chest air laut yang tersumbat kotoran. Tekanan PI-164 naik kembali ke 2.2 Bar, tetap dalam pemantauan jaga laut.",
+        status: "Pemantauan",
+        inspector: "Muhammad Rizki - Deck Cadet / OOW"
+      }
+    ];
+
+    function getLogs() {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (!saved) {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(DEFAULT_SAMPLE_LOGS));
+        return DEFAULT_SAMPLE_LOGS;
+      }
+      try {
+        return JSON.parse(saved);
+      } catch (e) {
+        return DEFAULT_SAMPLE_LOGS;
+      }
+    }
+
+    function setLogs(logs) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(logs));
+      updateLogBadges();
+    }
+
+    // =========================================================================
+    // 5. NAVIGATION & UI INITIALIZATION
+    // =========================================================================
+    function switchTab(tabName) {
+      const tabs = ["troubleshooting", "parameters", "sop", "logs"];
+      tabs.forEach(t => {
+        document.getElementById(`tab-${t}`).classList.toggle("hidden", t !== tabName);
+        const btn = document.getElementById(`nav-${t}`);
+        if (t === tabName) {
+          btn.classList.remove("text-slate-400");
+          btn.classList.add("text-cyan-400", "bg-cyan-500/10");
+        } else {
+          btn.classList.remove("text-cyan-400", "bg-cyan-500/10");
+          btn.classList.add("text-slate-400");
+        }
+      });
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function updateClock() {
+      const now = new Date();
+      const hh = String(now.getHours()).padStart(2, "0");
+      const mm = String(now.getMinutes()).padStart(2, "0");
+      document.getElementById("android-clock").textContent = `${hh}:${mm}`;
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById("toast-notification");
+      document.getElementById("toast-message").textContent = msg;
+      toast.classList.remove("hidden");
+      setTimeout(() => toast.classList.add("hidden"), 2800);
+    }
+
+    // =========================================================================
+    // 6. RENDER TROUBLESHOOTING & SEARCH
+    // =========================================================================
+    const CATEGORIES = ["ALL", "Oxygen", "Pressure", "Temperature", "Fuel Oil", "Seawater", "Air/Ignition", "Blower/Valve"];
+
+    function renderCategoryPills() {
+      const container = document.getElementById("category-pills");
+      container.innerHTML = CATEGORIES.map(cat => {
+        const active = selectedCategory === cat;
+        const label = cat === "ALL" ? "Semua Sistem" : cat;
+        return `
+          <button
+            onclick="selectCategory('${cat}')"
+            class="px-3 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap border transition ${
+              active
+                ? "bg-cyan-600 text-white border-cyan-400 shadow-sm"
+                : "bg-marine-950 text-slate-400 border-slate-800 hover:text-slate-200"
+            }"
+          >${label}</button>
+        `;
+      }).join("");
+    }
+
+    function selectCategory(cat) {
+      selectedCategory = cat;
+      renderCategoryPills();
+      renderTroubleshootingList();
+    }
+
+    function clearSearch() {
+      document.getElementById("search-alarm-input").value = "";
+      renderTroubleshootingList();
+    }
+
+    function renderTroubleshootingList() {
+      const query = document.getElementById("search-alarm-input").value.trim().toLowerCase();
+      document.getElementById("clear-search-btn").classList.toggle("hidden", query.length === 0);
+
+      const filtered = TROUBLESHOOTING_DATA.filter(item => {
+        const matchCat = selectedCategory === "ALL" || item.category === selectedCategory;
+        if (!matchCat) return false;
+        if (!query) return true;
+        const haystack = [
+          item.code,
+          item.title,
+          item.category,
+          item.setpoint,
+          item.alarmGroup,
+          item.manualRef,
+          ...item.components,
+          ...item.causes
+        ].join(" ").toLowerCase();
+        return haystack.includes(query);
+      });
+
+      document.getElementById("alarm-count-badge").textContent = `${filtered.length} Item`;
+      const listEl = document.getElementById("troubleshooting-list");
+
+      if (filtered.length === 0) {
+        listEl.innerHTML = `
+          <div class="bg-marine-900 rounded-2xl p-8 border border-slate-800 text-center space-y-2">
+            <div class="text-slate-400 text-sm font-semibold">Tidak ada kode alarm atau gejala yang cocok</div>
+            <p class="text-xs text-slate-500">Coba kata kunci lain seperti <span class="font-mono text-cyan-400">AAh 204</span>, <span class="font-mono text-cyan-400">PAh 182</span>, <span class="font-mono text-cyan-400">BS 200</span>, atau <span class="font-mono text-cyan-400">6.12.2</span></p>
+          </div>
+        `;
+        return;
+      }
+
+      listEl.innerHTML = filtered.map(item => {
+        const isCrit = item.severity === "CRITICAL";
+        const badgeStyle = isCrit
+          ? "bg-rose-500/15 text-rose-400 border-rose-500/30"
+          : "bg-amber-500/15 text-amber-400 border-amber-500/30";
+        const borderAccent = isCrit ? "border-l-rose-500" : "border-l-amber-400";
+
+        return `
+          <article onclick="openAlarmModal('${item.id}')" class="bg-marine-900 hover:bg-marine-850 rounded-2xl p-4 border border-slate-800 border-l-4 ${borderAccent} shadow-md cursor-pointer transition active:scale-[0.99] space-y-2.5">
+            <div class="flex items-start justify-between gap-2">
+              <div class="space-y-1">
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <span class="font-mono font-extrabold text-xs sm:text-sm text-cyan-300">${item.code}</span>
+                  <span class="px-2 py-0.5 rounded-md text-[10px] font-bold border ${badgeStyle}">${item.severity}</span>
+                  <span class="px-2 py-0.5 rounded-md text-[10px] font-semibold bg-slate-800 text-slate-300 border border-slate-700">${item.category}</span>
+                </div>
+                <h3 class="text-xs sm:text-sm font-bold text-white leading-snug">${item.title}</h3>
+              </div>
+              <svg class="w-4 h-4 text-slate-500 shrink-0 mt-1" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+            </div>
+
+            <div class="rounded-xl bg-marine-950/90 px-3 py-2 border border-slate-800/80 text-[11px] font-mono text-amber-200/90">
+              <span class="text-slate-400 font-sans font-semibold">Setpoint:</span> ${item.setpoint}
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-2 pt-0.5 text-[11px] text-slate-400">
+              <span class="truncate max-w-[75%]">📖 ${item.manualRef}</span>
+              <span class="text-cyan-400 font-semibold shrink-0">Detail & Solusi →</span>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function openAlarmModal(id) {
+      const item = TROUBLESHOOTING_DATA.find(x => x.id === id);
+      if (!item) return;
+
+      const isCrit = item.severity === "CRITICAL";
+      const badgeStyle = isCrit
+        ? "bg-rose-500/20 text-rose-300 border-rose-500/40"
+        : "bg-amber-500/20 text-amber-300 border-amber-500/40";
+
+      document.getElementById("modal-alarm-header").innerHTML = `
+        <div class="space-y-1">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="font-mono font-extrabold text-sm sm:text-base text-cyan-300">${item.code}</span>
+            <span class="px-2 py-0.5 rounded text-[10px] font-bold border ${badgeStyle}">${item.severity}</span>
+          </div>
+          <h3 class="font-bold text-white text-sm sm:text-base leading-snug">${item.title}</h3>
+        </div>
+      `;
+
+      document.getElementById("modal-alarm-body").innerHTML = `
+        <div class="rounded-2xl bg-amber-500/10 border border-amber-500/30 p-3 space-y-1">
+          <div class="text-[10px] font-mono uppercase tracking-wider text-amber-400 font-bold">Setpoint & Alarm Group</div>
+          <div class="font-mono text-xs text-amber-100">${item.setpoint}</div>
+          <div class="text-[11px] text-slate-300 pt-0.5"><strong>Alarm Group:</strong> ${item.alarmGroup}</div>
+        </div>
+
+        <div class="space-y-1.5">
+          <h4 class="text-xs font-bold uppercase tracking-wider text-cyan-400">Komponen Terkait (Parts List Bab 9 / 11)</h4>
+          <ul class="space-y-1 text-xs text-slate-200 bg-marine-950 p-3 rounded-2xl border border-slate-800">
+            ${item.components.map(c => `<li class="flex items-start gap-2"><span class="text-cyan-400 font-bold">•</span><span>${c}</span></li>`).join("")}
+          </ul>
+        </div>
+
+        <div class="space-y-1.5">
+          <h4 class="text-xs font-bold uppercase tracking-wider text-rose-400">Kemungkinan Penyebab Gangguan</h4>
+          <ul class="space-y-1 text-xs text-slate-200 bg-marine-950 p-3 rounded-2xl border border-slate-800">
+            ${item.causes.map(c => `<li class="flex items-start gap-2"><span class="text-rose-400 font-bold">•</span><span>${c}</span></li>`).join("")}
+          </ul>
+        </div>
+
+        <div class="space-y-1.5">
+          <h4 class="text-xs font-bold uppercase tracking-wider text-emerald-400">Langkah Pemeriksaan & Tindakan (Bab 6)</h4>
+          <ol class="space-y-1.5 text-xs text-slate-200 bg-marine-950 p-3 rounded-2xl border border-slate-800">
+            ${item.steps.map((s, idx) => `<li class="flex items-start gap-2"><span class="font-mono font-bold text-emerald-400">${idx + 1}.</span><span>${s}</span></li>`).join("")}
+          </ol>
+        </div>
+
+        <div class="rounded-xl bg-slate-800/70 px-3 py-2.5 border border-slate-700 text-[11px] text-slate-300">
+          <strong class="text-cyan-300">Rujukan Instruction Manual:</strong> ${item.manualRef}
+        </div>
+      `;
+
+      document.getElementById("modal-log-btn").onclick = () => {
+        closeAlarmModal();
+        prefillLogFromAlarm(item);
+      };
+
+      document.getElementById("alarm-detail-modal").classList.remove("hidden");
+    }
+
+    function closeAlarmModal() {
+      document.getElementById("alarm-detail-modal").classList.add("hidden");
+    }
+
+    function prefillLogFromAlarm(item) {
+      switchTab("logs");
+      document.getElementById("log-alarm-code").value = `${item.code} - ${item.title}`;
+      document.getElementById("log-action").value = `Pemeriksaan berdasarkan ${item.manualRef}: ${item.steps[0]}`;
+      document.getElementById("log-reading").focus();
+      showToast("Data alarm disalin ke form Log Pemeriksaan");
+    }
+
+    // =========================================================================
+    // 7. TAB 2: PARAMETER CHECKER & COMMISSIONING TABLE
+    // =========================================================================
+    const PARAM_UNITS = {
+      o2: "% O₂",
+      deck_press: "mmWG",
+      blower_load: "Ampere (A)",
+      fo_press: "Bar",
+      sw_press: "Bar",
+      dws_press: "Bar",
+      inst_air: "Bar",
+      ig_temp: "°C",
+      sw_jacket_temp: "°C"
+    };
+
+    function updateParamUnit() {
+      const key = document.getElementById("param-check-select").value;
+      document.getElementById("param-unit-label").textContent = PARAM_UNITS[key];
+      document.getElementById("param-eval-result").classList.add("hidden");
+    }
+
+    function evaluateParameter() {
+      const key = document.getElementById("param-check-select").value;
+      const val = parseFloat(document.getElementById("param-check-value").value);
+      const resBox = document.getElementById("param-eval-result");
+
+      if (isNaN(val)) {
+        showToast("Masukkan angka pembacaan instrumen terlebih dahulu!");
+        return;
+      }
+
+      let status = "NORMAL";
+      let title = "PARAMETER DALAM BATAS NORMAL OPERASIONAL";
+      let detail = "";
+      let ref = "";
+
+      switch (key) {
+        case "o2":
+          ref = "Ch. 1.5 (Hal. 1-5), AAh 204 / AAhh 204 / AAl 204";
+          if (val >= 7.0) {
+            status = "CRITICAL";
+            title = "ALARM HIGH-HIGH (AAhh 204 - Group C) — AUTO VENT / STOP DECK SUPPLY";
+            detail = `Nilai ${val}% O₂ melebihi batas 7.0%. Katup V6 menutup otomatis dan V23 membuang gas ke atmosfer.`;
+          } else if (val >= 5.0) {
+            status = "WARNING";
+            title = "ALARM HIGH (AAh 204 - Group D) — KADAR OKSIGEN TINGGI";
+            detail = `Nilai ${val}% O₂ melebihi batas alarm 5.0% (Target normal: 3.0% O₂). Periksa rasio FO/Udara dan O2 Analyzer.`;
+          } else if (val <= 1.0) {
+            status = "WARNING";
+            title = "ALARM LOW (AAl 204 - Group C-1) — OKSIGEN TERLALU RENDAH";
+            detail = `Nilai ${val}% O₂ ≤ 1.0%. Pembakaran terlalu kaya bahan bakar (risiko jelaga/soot).`;
+          } else {
+            detail = `Nilai ${val}% O₂ berada pada zona aman (Target Setpoint HIC-204 = 3.0% O₂).`;
+          }
+          break;
+
+        case "deck_press":
+          ref = "PAh 182 / PAll 182 / PAI 187 — Commissioning Report";
+          if (val >= 1450) {
+            status = "CRITICAL";
+            title = "ALARM HIGH (PAh 182 - Group C-1) — TEKANAN DECK TERLALU TINGGI";
+            detail = `Tekanan ${val} mmWG ≥ 1.450 mmWG. Kurangi laju loading atau periksa ventilasi tangki muatan.`;
+          } else if (val <= 50) {
+            status = "CRITICAL";
+            title = "ALARM LOW-LOW (PAll 182 - Group E) — TRIP CARGO PUMPS";
+            detail = `Tekanan ${val} mmWG ≤ 50 mmWG. Risiko vakum pada tangki! Pompa kargo otomatis trip.`;
+          } else if (val <= 100) {
+            status = "WARNING";
+            title = "ALARM LOW (PAI 187) — TEKANAN DECK RENDAH";
+            detail = `Tekanan ${val} mmWG ≤ 100 mmWG. Kurangi rate discharging atau naikkan kapasitas IGS.`;
+          } else {
+            detail = `Tekanan ${val} mmWG normal (jaga antara 200 – 1.000 mmWG saat operasi).`;
+          }
+          break;
+
+        case "blower_load":
+          ref = "IAI 103 / IAll 103 — Commissioning Report (79A–105A)";
+          if (val > 130) {
+            status = "CRITICAL";
+            title = "OVERLOAD TRIP (> 130 A) — ARUS MOTOR BLOWER BERLEBIH";
+            detail = `Arus ${val} A melebihi batas Overload Relay 130 A.`;
+          } else if (val <= 50) {
+            status = "CRITICAL";
+            title = "ALARM LOW-LOW (IAll 103 - Group B2-1) — ARUS BLOWER SANGAT RENDAH";
+            detail = `Arus ${val} A ≤ 50 A (Closed valve = 44–45 A). Periksa bukaan katup hisap V1/V2.`;
+          } else if (val <= 55) {
+            status = "WARNING";
+            title = "ALARM LOW (IAI 103 - Group D)";
+            detail = `Arus ${val} A ≤ 55 A. Periksa posisi katup udara pembakaran.`;
+          } else {
+            detail = `Arus ${val} A normal sesuai kurva beban (79A @25%, 87A @50%, 96A @75%, 105A @100%).`;
+          }
+          break;
+
+        case "fo_press":
+          ref = "PAI 185 / PAll 185 — Bab 6.12.3 (Hal. 6-10)";
+          if (val <= 13.0) {
+            status = "CRITICAL";
+            title = "ALARM LOW-LOW (PAll 185 - Group B1-1) — TRIP BURNER";
+            detail = `Tekanan FO ${val} Bar ≤ 13.0 Bar. Burner otomatis padam.`;
+          } else if (val <= 15.0) {
+            status = "WARNING";
+            title = "ALARM LOW (PAI 185 - Group D)";
+            detail = `Tekanan FO ${val} Bar ≤ 15.0 Bar (Normal PI-165: 25.0–25.3 Bar). Bersihkan filter FO.`;
+          } else {
+            detail = `Tekanan FO ${val} Bar normal (Referensi Commissioning: 25.0–25.3 Bar).`;
+          }
+          break;
+
+        case "sw_press":
+          ref = "PAI 183 / PAll 183 — Bab 6.12.4 (Hal. 6-10)";
+          if (val <= 1.0) {
+            status = "CRITICAL";
+            title = "EMERGENCY SHUTDOWN (Group A-3 ESD ≤ 1.0 Bar)";
+            detail = `Tekanan SW ${val} Bar mencapai batas ESD 1.0 Bar. Sistem berhenti total untuk mencegah overheating.`;
+          } else if (val <= 1.3) {
+            status = "CRITICAL";
+            title = "ALARM LOW-LOW (PAll 183 - Group B1-1 ≤ 1.3 Bar)";
+            detail = `Tekanan SW ${val} Bar ≤ 1.3 Bar. Periksa segera pompa SW dan strainer.`;
+          } else if (val <= 1.5) {
+            status = "WARNING";
+            title = "ALARM LOW (PAI 183 - Group D ≤ 1.5 Bar)";
+            detail = `Tekanan SW ${val} Bar ≤ 1.5 Bar (Normal PI-164: 2.1–2.3 Bar).`;
+          } else {
+            detail = `Tekanan SW Inlet ${val} Bar normal (Referensi Commissioning: 2.1–2.3 Bar).`;
+          }
+          break;
+
+        case "dws_press":
+          ref = "PAI 189 (Group D-2) — Commissioning Report";
+          if (val <= 2.0) {
+            status = "WARNING";
+            title = "ALARM LOW (PAI 189 - Group D-2 ≤ 2.0 Bar)";
+            detail = `Tekanan air laut ke Deck Water Seal ${val} Bar ≤ 2.0 Bar (Normal PI-169: 3.0 Bar).`;
+          } else {
+            detail = `Tekanan DWS ${val} Bar normal (Referensi Commissioning: 3.0 Bar).`;
+          }
+          break;
+
+        case "inst_air":
+          ref = "PAI 184 / PALL 184 — Bab 6.12.7 (Hal. 6-11)";
+          if (val <= 5.0) {
+            status = "CRITICAL";
+            title = "ALARM LOW-LOW (PALL 184 - Group A-1 SHUTDOWN ≤ 5.0 Bar)";
+            detail = `Tekanan udara instrumen ${val} Bar ≤ 5.0 Bar. Katup pneumatik tidak dapat beroperasi aman.`;
+          } else if (val <= 5.5) {
+            status = "WARNING";
+            title = "ALARM LOW (PAI 184 - Group D ≤ 5.5 Bar)";
+            detail = `Tekanan udara instrumen ${val} Bar ≤ 5.5 Bar (Normal PI-160: 6.7–6.8 Bar).`;
+          } else if (val > 7.0) {
+            status = "WARNING";
+            title = "TEKANAN MELEBIHI BATAS REDUCTION VALVE ITEM 262 (> 7.0 Bar)";
+            detail = `Tekanan ${val} Bar melebihi setting maksimal 7.0 Bar pada Item 262 (M1833-005).`;
+          } else {
+            detail = `Tekanan udara instrumen ${val} Bar normal (Referensi Commissioning: 6.7–6.8 Bar).`;
+          }
+          break;
+
+        case "ig_temp":
+          ref = "TAh 188 / TAHH 188 — Bab 6.12.6 (Hal. 6-11)";
+          if (val >= 75) {
+            status = "CRITICAL";
+            title = "EMERGENCY SHUTDOWN (Group A-3 ESD ≥ 75°C)";
+            detail = `Suhu gas inert ${val}°C mencapai 75°C. Sistem shutdown otomatis.`;
+          } else if (val >= 73) {
+            status = "CRITICAL";
+            title = "ALARM HIGH-HIGH (TAHH 188 - Group B1-1 ≥ 73°C)";
+            detail = `Suhu gas inert ${val}°C ≥ 73°C. Burner trip otomatis.`;
+          } else if (val >= 65) {
+            status = "WARNING";
+            title = "ALARM HIGH (TAh 188 - Group D ≥ 65°C)";
+            detail = `Suhu gas inert ${val}°C ≥ 65°C. Periksa suplai air laut Scrubber.`;
+          } else {
+            detail = `Suhu gas inert ${val}°C aman (Normal commissioning 22–24°C, maks +5°C di atas SW Inlet).`;
+          }
+          break;
+
+        case "sw_jacket_temp":
+          ref = "TAh 178 / TAhh 178 — Bab 6.12.8 (Hal. 6-11)";
+          if (val >= 55) {
+            status = "CRITICAL";
+            title = "ALARM HIGH-HIGH (TAhh 178 - Group B1-1 ≥ 55°C)";
+            detail = `Suhu keluar cooling jacket ${val}°C ≥ 55°C. Burner trip otomatis.`;
+          } else if (val >= 50) {
+            status = "WARNING";
+            title = "ALARM HIGH (TAh 178 - Group D ≥ 50°C)";
+            detail = `Suhu keluar cooling jacket ${val}°C ≥ 50°C. Periksa aliran pendingin jaket (PI-162 = 0.8 Bar).`;
+          } else {
+            detail = `Suhu cooling jacket ${val}°C aman (Normal commissioning 20–23°C, maks +13°C di atas SW Inlet).`;
+          }
+          break;
+      }
+
+      const styles = {
+        NORMAL: "bg-emerald-500/10 border-emerald-500/40 text-emerald-200",
+        WARNING: "bg-amber-500/10 border-amber-500/40 text-amber-200",
+        CRITICAL: "bg-rose-500/15 border-rose-500/40 text-rose-200"
+      };
+
+      resBox.className = `rounded-xl p-3 border text-xs space-y-1 ${styles[status]}`;
+      resBox.innerHTML = `
+        <div class="font-extrabold tracking-wide">${title}</div>
+        <p class="leading-relaxed">${detail}</p>
+        <div class="text-[10px] font-mono opacity-80 pt-1">Ref: ${ref}</div>
+      `;
+      resBox.classList.remove("hidden");
+    }
+
+    function switchBlowerData(num) {
+      currentBlowerTab = num;
+      const b1 = document.getElementById("btn-blower-1");
+      const b2 = document.getElementById("btn-blower-2");
+      if (num === 1) {
+        b1.className = "px-3 py-1 rounded-lg text-xs font-semibold bg-cyan-600 text-white transition";
+        b2.className = "px-3 py-1 rounded-lg text-xs font-semibold text-slate-400 hover:text-white transition";
+      } else {
+        b2.className = "px-3 py-1 rounded-lg text-xs font-semibold bg-cyan-600 text-white transition";
+        b1.className = "px-3 py-1 rounded-lg text-xs font-semibold text-slate-400 hover:text-white transition";
+      }
+      renderRunningDataTable();
+    }
+
+    function renderRunningDataTable() {
+      const rows = RUNNING_DATA[currentBlowerTab];
+      const tbody = document.getElementById("running-data-tbody");
+      tbody.innerHTML = rows.map((r, i) => `
+        <tr class="${i % 2 === 0 ? "bg-marine-900" : "bg-marine-950/60"} hover:bg-slate-800/40">
+          <td class="py-2 px-3 font-sans font-medium text-slate-200">${r.param}</td>
+          <td class="py-2 px-2.5 text-center font-bold text-cyan-300">${r.v100}</td>
+          <td class="py-2 px-2.5 text-center text-slate-300">${r.v75}</td>
+          <td class="py-2 px-2.5 text-center text-slate-300">${r.v50}</td>
+          <td class="py-2 px-2.5 text-center text-slate-300">${r.v25}</td>
+        </tr>
+      `).join("");
+    }
+
+    // =========================================================================
+    // 8. TAB 3: SOP & MAINTENANCE RENDERER
+    // =========================================================================
+    function switchSopView(view) {
+      const sopBtn = document.getElementById("subtab-sop-btn");
+      const maintBtn = document.getElementById("subtab-maint-btn");
+      const sopView = document.getElementById("sop-content-view");
+      const maintView = document.getElementById("maint-content-view");
+
+      if (view === "sop") {
+        sopBtn.className = "py-2 px-3 rounded-xl text-xs font-bold bg-cyan-600 text-white shadow transition";
+        maintBtn.className = "py-2 px-3 rounded-xl text-xs font-bold text-slate-400 hover:text-white transition";
+        sopView.classList.remove("hidden");
+        maintView.classList.add("hidden");
+      } else {
+        maintBtn.className = "py-2 px-3 rounded-xl text-xs font-bold bg-cyan-600 text-white shadow transition";
+        sopBtn.className = "py-2 px-3 rounded-xl text-xs font-bold text-slate-400 hover:text-white transition";
+        maintView.classList.remove("hidden");
+        sopView.classList.add("hidden");
+      }
+    }
+
+    function toggleSopStep(key) {
+      completedChecklist[key] = !completedChecklist[key];
+      localStorage.setItem("mt_hafnia_sop_checks", JSON.stringify(completedChecklist));
+      renderSopAndMaint();
+    }
+
+    function renderSopAndMaint() {
+      const sopContainer = document.getElementById("sop-content-view");
+      const badgeColors = {
+        cyan: "bg-cyan-500/15 text-cyan-300 border-cyan-500/30",
+        emerald: "bg-emerald-500/15 text-emerald-300 border-emerald-500/30",
+        amber: "bg-amber-500/15 text-amber-300 border-amber-500/30",
+        rose: "bg-rose-500/15 text-rose-300 border-rose-500/30"
+      };
+
+      sopContainer.innerHTML = SOP_PROCEDURES.map(proc => `
+        <div class="bg-marine-900 rounded-2xl p-4 border border-slate-800 space-y-3">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <span class="inline-block px-2 py-0.5 rounded text-[10px] font-mono font-bold border mb-1 ${badgeColors[proc.badgeColor]}">${proc.badge}</span>
+              <h3 class="text-xs sm:text-sm font-bold text-white">${proc.title}</h3>
+              <p class="text-[11px] font-mono text-slate-400">${proc.ref}</p>
+            </div>
+          </div>
+          <div class="space-y-2">
+            ${proc.steps.map((step, i) => {
+              const stepKey = `${proc.id}_${i}`;
+              const checked = !!completedChecklist[stepKey];
+              return `
+                <label onclick="toggleSopStep('${stepKey}')" class="flex items-start gap-2.5 p-2.5 rounded-xl bg-marine-950 border ${checked ? "border-emerald-500/40 bg-emerald-950/20" : "border-slate-800/90"} cursor-pointer transition">
+                  <input type="checkbox" ${checked ? "checked" : ""} class="mt-0.5 rounded accent-cyan-500 w-4 h-4 shrink-0 pointer-events-none" />
+                  <span class="text-xs leading-relaxed ${checked ? "line-through text-slate-500" : "text-slate-200"}">${step}</span>
+                </label>
+              `;
+            }).join("")}
+          </div>
+        </div>
+      `).join("");
+
+      const maintContainer = document.getElementById("maint-content-view");
+      maintContainer.innerHTML = `
+        <div class="bg-marine-900 rounded-2xl p-4 border border-slate-800 space-y-3">
+          <div>
+            <h3 class="text-xs sm:text-sm font-bold text-white">Jadwal Preventive Maintenance (IMO & Wärtsilä)</h3>
+            <p class="text-[11px] font-mono text-slate-400">Referensi: Chapter 6, Sub-bab 6.11, Halaman 6-9</p>
+          </div>
+          <div class="space-y-2.5">
+            ${MAINTENANCE_SCHEDULE.map(m => `
+              <div class="p-3 rounded-xl bg-marine-950 border border-slate-800 space-y-1">
+                <div class="inline-block px-2 py-0.5 rounded bg-cyan-500/15 text-cyan-300 border border-cyan-500/30 font-mono text-[11px] font-bold">
+                  ${m.interval}
+                </div>
+                <p class="text-xs text-slate-200 leading-relaxed">${m.task}</p>
+              </div>
+            `).join("")}
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 9. TAB 4: LOG PEMERIKSAAN LOKAL (CRUD + CSV/JSON EXPORT)
+    // =========================================================================
+    function setDefaultDateTime() {
+      const now = new Date();
+      now.setMinutes(now.getMinutes() - now.getTimezoneOffset());
+      document.getElementById("log-datetime").value = now.toISOString().slice(0, 16);
+    }
+
+    function saveNewLog(e) {
+      e.preventDefault();
+      const logs = getLogs();
+      const newEntry = {
+        id: "LOG-" + Date.now().toString().slice(-5),
+        datetime: document.getElementById("log-datetime").value,
+        operation: document.getElementById("log-operation").value,
+        alarmCode: document.getElementById("log-alarm-code").value.trim(),
+        reading: document.getElementById("log-reading").value.trim(),
+        action: document.getElementById("log-action").value.trim(),
+        status: document.getElementById("log-status").value,
+        inspector: document.getElementById("log-inspector").value.trim()
+      };
+
+      logs.unshift(newEntry);
+      setLogs(logs);
+      renderLogs();
+
+      document.getElementById("log-alarm-code").value = "";
+      document.getElementById("log-reading").value = "";
+      document.getElementById("log-action").value = "";
+      setDefaultDateTime();
+      showToast("Log pemeriksaan berhasil disimpan ke penyimpanan lokal!");
+    }
+
+    function deleteLog(id) {
+      const logs = getLogs().filter(item => item.id !== id);
+      setLogs(logs);
+      renderLogs();
+      showToast("Catatan log dihapus.");
+    }
+
+    function toggleLogStatus(id) {
+      const logs = getLogs().map(item => {
+        if (item.id === id) {
+          item.status = item.status === "Selesai" ? "Pemantauan" : "Selesai";
+        }
+        return item;
+      });
+      setLogs(logs);
+      renderLogs();
+      showToast("Status pemeriksaan diperbarui.");
+    }
+
+    function updateLogBadges() {
+      const total = getLogs().length;
+      document.getElementById("nav-log-badge").textContent = total;
+      document.getElementById("log-total-count").textContent = total;
+    }
+
+    function renderLogs() {
+      const filter = document.getElementById("log-filter-status").value;
+      const allLogs = getLogs();
+      updateLogBadges();
+
+      const filtered = allLogs.filter(l => filter === "ALL" || l.status === filter);
+      const container = document.getElementById("logs-list-container");
+
+      if (filtered.length === 0) {
+        container.innerHTML = `
+          <div class="bg-marine-900 rounded-2xl p-6 border border-slate-800 text-center text-xs text-slate-400">
+            Belum ada catatan pemeriksaan pada kategori ini.
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = filtered.map(log => {
+        const isDone = log.status === "Selesai";
+        const statusStyle = isDone
+          ? "bg-emerald-500/15 text-emerald-300 border-emerald-500/30"
+          : "bg-amber-500/15 text-amber-300 border-amber-500/30";
+        const formattedDate = log.datetime.replace("T", " ");
+
+        return `
+          <div class="bg-marine-900 rounded-2xl p-3.5 border border-slate-800 space-y-2 shadow-sm">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <span class="font-mono text-[11px] text-slate-400">${formattedDate}</span>
+                  <span class="px-2 py-0.5 rounded bg-cyan-500/15 text-cyan-300 border border-cyan-500/30 text-[10px] font-semibold">${log.operation}</span>
+                </div>
+                <h4 class="text-xs sm:text-sm font-bold text-white mt-1">${log.alarmCode}</h4>
+              </div>
+              <button onclick="toggleLogStatus('${log.id}')" class="px-2.5 py-1 rounded-lg text-[10px] font-bold border ${statusStyle} shrink-0" title="Klik untuk ubah status">
+                ${log.status}
+              </button>
+            </div>
+
+            <div class="rounded-xl bg-marine-950 px-3 py-1.5 border border-slate-800/80 font-mono text-[11px] text-cyan-200">
+              Param: ${log.reading}
+            </div>
+
+            <p class="text-xs text-slate-300 leading-relaxed">${log.action}</p>
+
+            <div class="pt-1.5 border-t border-slate-800/80 flex items-center justify-between text-[11px] text-slate-400">
+              <span>👤 ${log.inspector}</span>
+              <button onclick="deleteLog('${log.id}')" class="text-rose-400 hover:text-rose-300 font-semibold px-2 py-0.5 rounded hover:bg-rose-500/10 transition">Hapus</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function exportLogsCSV() {
+      const logs = getLogs();
+      if (!logs.length) return showToast("Tidak ada data log untuk diekspor.");
+      const headers = ["ID", "Waktu", "Kegiatan", "Kode_Alarm_Gejala", "Parameter_Terbaca", "Tindakan", "Status", "Pemeriksa"];
+      const rows = logs.map(l => [
+        l.id,
+        l.datetime,
+        `"${l.operation}"`,
+        `"${l.alarmCode.replace(/"/g, '""')}"`,
+        `"${l.reading.replace(/"/g, '""')}"`,
+        `"${l.action.replace(/"/g, '""')}"`,
+        l.status,
+        `"${l.inspector.replace(/"/g, '""')}"`
+      ].join(","));
+
+      const csvContent = "data:text/csv;charset=utf-8," + [headers.join(","), ...rows].join("\n");
+      const link = document.createElement("a");
+      link.setAttribute("href", encodeURI(csvContent));
+      link.setAttribute("download", `IGS_Log_MT_Hafnia_Excel_${new Date().toISOString().slice(0,10)}.csv`);
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      showToast("Laporan Log diekspor ke CSV!");
+    }
+
+    function exportLogsJSON() {
+      const logs = getLogs();
+      if (!logs.length) return showToast("Tidak ada data log untuk diekspor.");
+      const payload = {
+        vessel: "MT. HAFNIA EXCEL",
+        system: "Wärtsilä Moss IGS (4.500 Nm3/h, Order No. 131429)",
+        exportedAt: new Date().toISOString(),
+        logs
+      };
+      const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(payload, null, 2));
+      const link = document.createElement("a");
+      link.setAttribute("href", dataStr);
+      link.setAttribute("download", `IGS_Log_MT_Hafnia_Excel_${new Date().toISOString().slice(0,10)}.json`);
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      showToast("Laporan Log diekspor ke JSON!");
+    }
+
+    // =========================================================================
+    // 10. THESIS MODAL CONTROLS & BOOTSTRAP
+    // =========================================================================
+    function openThesisModal() {
+      document.getElementById("thesis-modal").classList.remove("hidden");
+    }
+    function closeThesisModal() {
+      document.getElementById("thesis-modal").classList.add("hidden");
+    }
+
+    window.addEventListener("DOMContentLoaded", () => {
+      updateClock();
+      setInterval(updateClock, 15000);
+      renderCategoryPills();
+      renderTroubleshootingList();
+      renderRunningDataTable();
+      renderSopAndMaint();
+      setDefaultDateTime();
+      renderLogs();
+    });
+  </script>
+</body>
+</html>
